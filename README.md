@@ -23,8 +23,8 @@ Traducere completa in limba romana pentru **Grand Theft Auto VI (PC)** — **572
 
 1. Descarca **`GTA6-RO-Setup.exe`** din [Releases](https://github.com/cipriansimion2584-cmyk/gta6-ro/releases/latest) si verifica optional integritatea cu fisierul `.sha256` alaturat, apoi da **dublu click** pe executabil.
    - *(Executabilele open-source fara certificat comercial de semnare pot afisa avertismentul de reputatie Windows SmartScreen „Unknown publisher”. Vezi sectiunea **Securitate & Integritate** de mai jos si [SECURITY_AND_ANTIVIRUS_REMEDIATION.md](SECURITY_AND_ANTIVIRUS_REMEDIATION.md).)*
-2. Instalatorul verifica **locatiile standard de jocuri** (`C:\Games`, `D:\Games`, `%USERPROFILE%\Games|Desktop|Downloads` si `%LOCALAPPDATA%\AmericasLauncher`) si iti afiseaza in lista porturile gasite (`VIctory-Bogdy`, `VODKA`, `VODKA-RDNA`, `Clancy`, `LarpCity`, `MiniXS`, `AmericasLauncher`).
-   - *(Daca portul tau este pe alta partitie, apasa **`Alege manual (.exe)...`** si selecteaza `victory-amd.exe`, `victory.exe`, `vodka.exe`, `larp.exe`, `clancy.exe`, `darner.exe` sau `MiniXS.exe` — **NU** `game_scarlett_master.exe`! Alternativ, poti apasa explicit **`Scaneaza discuri`**.)*
+2. Instalatorul verifica **locatiile standard de jocuri** (`C:\Games`, `D:\Games`, `%USERPROFILE%\Games|Desktop|Downloads` si `%LOCALAPPDATA%\AmericasLauncher`) si iti afiseaza in lista porturile gasite (`VIctory-Bogdy`, `larp-more-better`, `VODKA`, `VODKA-RDNA`, `Clancy`, `LarpCity`, `MiniXS`, `AmericasLauncher`).
+   - *(Daca portul tau este pe alta partitie, apasa **`Alege manual (.exe)...`** si selecteaza `victory-amd.exe`, `victory.exe`, `larp-launcher.exe`, `vodka.exe`, `larp.exe`, `clancy.exe`, `darner.exe` sau `MiniXS.exe` — **NU** `game_scarlett_master.exe`! Alternativ, poti apasa explicit **`Scaneaza discuri`**.)*
 3. **Alege ce sa fie tradus in romana (nou in `v1.27`):**
    - Toate cele **7 categorii** sunt bifate implicit (`Toate (7/7)`), dar poti debifa orice categorie vrei sa ramana in engleza (ex: apesi **`Doar Poveste`** pentru a pastra doar subtitrarile + misiunile, iar meniurile si pietonii raman in engleza):
      - `Subtitrari poveste & cutscene-uri` (`06_story_subtitles.tsv`)
@@ -43,24 +43,21 @@ Traducere completa in limba romana pentru **Grand Theft Auto VI (PC)** — **572
 
 ---
 
-## Nu ai inca un port instalat? (Pachet gata configurat)
+## Porturi compatibile (testate)
 
-> **Vrei totul gata pregatit (plug & play)?** Descarca **[VIctory Bogdy V2.4 + GTA VI in Romana](https://github.com/cipriansimion2584-cmyk/gta6-victory-bogdy-ro/releases/latest)** — are deja traducerea inclusa si cauta automat jocul la pornire.
+Modul **`gta6-ro`** este compatibil cu urmatoarele porturi PC *(proiectele de porturi sunt mentionate strict informativ — nu gazduim si nu distribuim binarele sau fisierele acestora)*:
 
----
-
-## Versiuni compatibile
-
-| Varianta de joc | Recomandare & Status |
+| Port PC | Versiuni & Status |
 | :--- | :--- |
-| **VIctory-Bogdy** *(v2.4+)* | **Recomandat #1** — cel mai stabil si fluid *(pachet plug & play: **[gta6-victory-bogdy-ro](https://github.com/cipriansimion2584-cmyk/gta6-victory-bogdy-ro)**)* |
-| **[VODKA](https://github.com/skuza-oss/vodka)** *(v0.7.7+)* | Testat si confirmat live |
-| **[VODKA-RDNA](https://github.com/VGLALALA/vodka-rdna)** *(v1.4+)* | Testat si confirmat live |
-| **[Clancy / LarpCity](https://github.com/ka1qux/clancy-larp)** *(v1.9.7+)* | Testat si confirmat live |
-| **MiniXS 2.2** | Testat si confirmat live |
+| **larp-more-better** | Compatibil inclusiv cu **`v0.8.1+`** (`bin\larp.exe` / `bin\larp-znver5.exe`) — detectie automata |
+| **VIctory-Bogdy** | Compatibil cu **`v2.4+` – `v3.1.0+`** — testat si confirmat live |
+| **VODKA** | Compatibil cu **`v0.7.7+` – `v0.9.0+`** — testat si confirmat live |
+| **VODKA-RDNA** | Compatibil cu **`v1.4+`** — testat si confirmat live |
+| **Clancy / LarpCity** | Compatibil cu **`v1.9.7+`** — testat si confirmat live |
+| **MiniXS** | Compatibil cu **`2.2+`** — testat si confirmat live |
 | **AmericasLauncher** *(Darner / Foxhound / Leila)* | Suport automat in `GTA6-RO-Setup.exe` (`v1.21+`) |
 
-Statisticile si progresul porturilor pot fi urmarite pe **[PortWatch VI](https://portwatch-vi.xyz/)**.
+Statisticile generale ale porturilor pot fi urmarite pe **[PortWatch VI](https://portwatch-vi.xyz/)**.
 
 ---
 
@@ -69,7 +66,7 @@ Statisticile si progresul porturilor pot fi urmarite pe **[PortWatch VI](https:/
 - **Imi strica fisierele jocului sau scade FPS-ul?**
   Nu. Modul nu modifica niciun fisier `.exe` sau `.rpf`, ruleaza 100% offline si nu afecteaza performanta.
 - **Am ales `game_scarlett_master.exe` si imi spune ca nu e bun.**
-  Acela este folderul brut al jocului. Traducerea se instaleaza in folderul **portului / launcher-ului** (`victory-bogdy`, `VODKA`, `VODKA-RDNA`, `clancy-larp`, `Larp` sau `MiniXS`).
+  Acela este folderul brut al jocului. Traducerea se instaleaza in folderul **portului / launcher-ului** (`larp-more-better`, `victory-bogdy`, `VODKA`, `VODKA-RDNA`, `clancy-larp`, `Larp` sau `MiniXS`).
 - **Imi apar inca texte in engleza dupa instalare. Ce fac?**
   1. Ruleaza **`Diagnoza (De ce nu merge?)`** din `GTA6-RO-Setup.exe` — verifica automat prezenta si integritatea SHA-256 a DLL-ului, fisierele TSV si `tr_yama.log`.
   2. La **VODKA / VODKA-RDNA**, deschide **VODKA Launcher -> Mods** si verifica sa fie bifat `gta6_ro.dll`.
@@ -119,6 +116,7 @@ Multumesc tuturor celor care testeaza, raporteaza greseli si dau mai departe pro
 
 ### Instalare din arhiva ZIP (`INSTALEAZA.cmd`)
 Daca preferi arhiva `GTA6-RO-v*.zip` (sau esti pe Linux/Proton):
+- **larp-more-better (`v0.8.1+`):** copiaza `LarpCity_MiniXS_VictoryBogdy\winmm.dll` si `tr_yama\` in `bin\` (langa `larp.exe` / `larp-znver5.exe`).
 - **VIctory-Bogdy:** copiaza `LarpCity_MiniXS_VictoryBogdy\winmm.dll` si `tr_yama\` langa `victory-amd.exe` si `SDL3.dll`.
 - **VODKA / VODKA-RDNA:** copiaza `VODKA_si_VODKA-RDNA\mods\gta6_ro.dll` si `tr_yama\` in `mods\`.
 - **LarpCity / Clancy:** copiaza `LarpCity_MiniXS_VictoryBogdy\winmm.dll` si `tr_yama\` in `bin\` (la Clancy) sau `Larp\bin\` (la LarpCity).

@@ -4,9 +4,9 @@ resolver = "3"
 
 [package]
 name = "gta6-ro"
-version = "1.32.0"
+version = "1.33.0"
 edition = "2024"
-description = "GTA VI (VODKA, VODKA-RDNA, VIctory-Bogdy, LarpCity, MiniXS) offline Romanian localization mod (winmm.dll proxy & native mods DLL)"
+description = "GTA VI (larp-more-better, VODKA, VODKA-RDNA, VIctory-Bogdy, LarpCity, MiniXS) offline Romanian localization mod (winmm.dll proxy & native mods DLL)"
 license = "MIT"
 
 [lib]

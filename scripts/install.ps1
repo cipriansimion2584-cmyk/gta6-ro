@@ -4,22 +4,22 @@ Installer universal GTA VI - Traducere Offline in Limba Romana (gta6-ro).
 
 .DESCRIPTION
 Instaleaza sau dezinstaleaza modul de localizare in romana fara modificarea fisierelor jocului:
-- VODKA (skuza-oss/vodka): mods\gta6_ro.dll + mods\tr_yama\
-- VODKA-RDNA (VGLALALA/vodka-rdna): mods\gta6_ro.dll + mods\tr_yama\
-- VIctory-Bogdy (Recomandat #1): winmm.dll + tr_yama\ langa victory-amd.exe / victory.exe
-- LarpCity / Clancy (ka1qux/clancy-larp): winmm.dll + tr_yama\ in bin\ (sau Larp\bin\)
+- larp-more-better (v0.8.1+): winmm.dll + tr_yama\ in bin\
+- VIctory-Bogdy (v2.4+ / v3.1+): winmm.dll + tr_yama\ langa victory-amd.exe / victory.exe
+- VODKA / VODKA-RDNA: mods\gta6_ro.dll + mods\tr_yama\
+- LarpCity / Clancy: winmm.dll + tr_yama\ in bin\ (sau Larp\bin\)
 - MiniXS: winmm.dll + tr_yama\ langa MiniXS.exe
 
 .EXAMPLE
 .\scripts\install.ps1 -Variant VODKA -TargetDir "D:\Games\VODKA"
 .EXAMPLE
-.\scripts\install.ps1 -Variant VODKA-RDNA -TargetDir "D:\Games\VODKA-RDNA" -JunctionSource "D:\Games\VODKA\mods\tr_yama"
+.\scripts\install.ps1 -Variant LarpMoreBetter -TargetDir "D:\Games\larp-more-better"
 .EXAMPLE
 .\scripts\install.ps1 -Variant VODKA-RDNA -TargetDir "D:\Games\VODKA-RDNA" -Uninstall
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
-    [ValidateSet("Auto", "VODKA", "VODKA-RDNA", "VictoryBogdy", "Clancy", "LarpCity", "MiniXS", "Darner", "Leila")]
+    [ValidateSet("Auto", "VODKA", "VODKA-RDNA", "VictoryBogdy", "LarpMoreBetter", "Clancy", "LarpCity", "MiniXS", "Darner", "Leila")]
     [string]$Variant = "Auto",
 
     [string]$TargetDir = "",
@@ -83,6 +83,8 @@ function Resolve-TargetLayout {
             $detected = "VictoryBogdy"
         } elseif ((Test-Path -LiteralPath (Join-Path $BaseDir "Clancy Launcher.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "bin\clancy.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "clancy.exe"))) {
             $detected = "Clancy"
+        } elseif (((Test-Path -LiteralPath (Join-Path $BaseDir "larp-launcher.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "lmb.toml"))) -and ((Test-Path -LiteralPath (Join-Path $BaseDir "bin\larp.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "bin\larp-znver5.exe")))) {
+            $detected = "LarpMoreBetter"
         } elseif ((Test-Path -LiteralPath (Join-Path $BaseDir "larp.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "bin\larp.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "Larp\bin\larp.exe"))) {
             $detected = "LarpCity"
         } elseif (Test-Path -LiteralPath (Join-Path $BaseDir "MiniXS.exe")) {
@@ -127,6 +129,17 @@ function Resolve-TargetLayout {
                 DllName    = "winmm.dll"
                 TrDestDir  = (Join-Path $binDir "tr_yama")
                 Note       = "Porneste jocul din Clancy Launcher.exe / Clancy.cmd."
+            }
+        }
+        "LarpMoreBetter" {
+            $binDir = Join-Path $BaseDir "bin"
+            return [PSCustomObject]@{
+                Variant    = $detected
+                DllMode    = "proxy"
+                DllDestDir = $binDir
+                DllName    = "winmm.dll"
+                TrDestDir  = (Join-Path $binDir "tr_yama")
+                Note       = "Porneste jocul normal din larp-launcher.exe."
             }
         }
         "LarpCity" {

@@ -116,6 +116,7 @@ const ID_PROG_INSTALL: isize = 115;
 const ID_LBL_SEC_CATS: isize = 116;
 const ID_BTN_SEL_ALL: isize = 117;
 const ID_BTN_SEL_SUB: isize = 118;
+const ID_BTN_DONATE: isize = 119;
 const ID_CHK_CAT_BASE: isize = 200;
 
 const fn rgb(r: u8, g: u8, b: u8) -> u32 {
@@ -559,7 +560,7 @@ fn run_scan(hwnd: HWND, initial: bool) {
     let msg = if count == 0 {
         format!(
             "{scope_note}\r\nNu am gasit automat niciun port in aceste locatii.\r\n\
-             Apasa 'Alege manual (.exe)...' si selecteaza victory-amd.exe, vodka.exe, larp.exe, clancy.exe sau MiniXS.exe (sau apasa 'Scaneaza discuri')."
+             Apasa 'Alege manual (.exe)...' si selecteaza victory-amd.exe, larp-launcher.exe, vodka.exe, larp.exe, clancy.exe sau MiniXS.exe (sau apasa 'Scaneaza discuri')."
         )
     } else {
         format!(
@@ -573,9 +574,9 @@ fn run_scan(hwnd: HWND, initial: bool) {
 fn browse_for_port(hwnd: HWND) {
     let mut file_buf = vec![0u16; 1024];
     let filter = wide(
-        "Port GTA VI (*.exe)\0victory-amd.exe;victory.exe;vodka.exe;Clancy Launcher.exe;clancy.exe;larp.exe;MiniXS.exe;*.exe\0Toate fisierele (*.*)\0*.*\0\0",
+        "Port GTA VI (*.exe)\0victory-amd.exe;victory.exe;larp-launcher.exe;vodka.exe;Clancy Launcher.exe;clancy.exe;larp.exe;MiniXS.exe;*.exe\0Toate fisierele (*.*)\0*.*\0\0",
     );
-    let title = wide("Selecteaza executabilul portului (ex: victory-amd.exe, vodka.exe, larp.exe)");
+    let title = wide("Selecteaza executabilul portului (ex: victory-amd.exe, larp-launcher.exe, vodka.exe)");
 
     let mut ofn: OPENFILENAMEW = unsafe { zeroed() };
     ofn.lStructSize = size_of::<OPENFILENAMEW>() as u32;
@@ -836,7 +837,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
             create_ctrl(
                 hwnd,
                 "STATIC",
-                "GTA VI in Limba Romana (v1.32)",
+                "GTA VI in Limba Romana (v1.33)",
                 SS_NOPREFIX,
                 24,
                 16,
@@ -849,7 +850,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
             create_ctrl(
                 hwnd,
                 "STATIC",
-                "Instalator automat, update si diagnoza  •  572.131 texte offline  •  by Ciprian Simion",
+                "Instalator automat, update si diagnoza  •  572.131 texte offline  •  100% Gratuit (paypal.me/5imy)",
                 0,
                 24,
                 42,
@@ -1076,11 +1077,11 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
             create_ctrl(
                 hwnd,
                 "BUTTON",
-                "TikTok @cipriansimi (Ghid && Suport)",
+                "TikTok @cipriansimi (Suport)",
                 WS_TABSTOP | BS_PUSHBUTTON,
                 24,
                 628,
-                245,
+                216,
                 30,
                 ID_BTN_TIKTOK,
                 font_body,
@@ -1091,11 +1092,24 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
                 "BUTTON",
                 "GitHub Releases (Versiuni noi)",
                 WS_TABSTOP | BS_PUSHBUTTON,
-                280,
+                248,
                 628,
-                225,
+                214,
                 30,
                 ID_BTN_GITHUB,
+                font_body,
+                dpi,
+            );
+            create_ctrl(
+                hwnd,
+                "BUTTON",
+                "Sustine Proiectul (PayPal)",
+                WS_TABSTOP | BS_PUSHBUTTON,
+                470,
+                628,
+                222,
+                30,
+                ID_BTN_DONATE,
                 font_body,
                 dpi,
             );
@@ -1281,6 +1295,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
                 (ID_BTN_GITHUB, BN_CLICKED) => {
                     open_url(hwnd, "https://github.com/cipriansimion2584-cmyk/gta6-ro/releases/latest")
                 }
+                (ID_BTN_DONATE, BN_CLICKED) => open_url(hwnd, "https://paypal.me/5imy"),
                 _ => {}
             }
             0
@@ -1472,7 +1487,7 @@ pub fn run_gui() {
         let x = ((sw - w) / 2).max(0);
         let y = ((sh - h) / 2).max(0);
 
-        let title = wide("GTA VI in Limba Romana (GTA6-RO) — Instalator v1.32");
+        let title = wide("GTA VI in Limba Romana (GTA6-RO) — Instalator v1.33");
         let hwnd = CreateWindowExW(
             0,
             cls_name.as_ptr(),

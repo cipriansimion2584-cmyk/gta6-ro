@@ -21,6 +21,7 @@ unsafe extern "system" {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PortVariant {
     VictoryBogdy,
+    LarpMoreBetter,
     VodkaRdna,
     Vodka,
     Clancy,
@@ -34,6 +35,7 @@ impl PortVariant {
     pub fn display_name(self) -> &'static str {
         match self {
             Self::VictoryBogdy => "VIctory-Bogdy",
+            Self::LarpMoreBetter => "larp-more-better",
             Self::VodkaRdna => "VODKA-RDNA",
             Self::Vodka => "VODKA",
             Self::Clancy => "Clancy",
@@ -47,6 +49,7 @@ impl PortVariant {
     pub fn post_install_note(self) -> &'static str {
         match self {
             Self::VictoryBogdy => "Porneste jocul normal (victory-amd.exe / victory.exe / JOACA.cmd). Traducerea este activa automat.",
+            Self::LarpMoreBetter => "Porneste jocul normal din larp-launcher.exe (sau GTA6-LarpMoreBetter-PC.exe). Traducerea este activa automat.",
             Self::Vodka | Self::VodkaRdna => {
                 "Daca pornesti din VODKA Launcher, verifica o data in tab-ul Mods sa fie bifat gta6_ro.dll."
             }
@@ -148,12 +151,11 @@ impl ResolveError {
             Self::RawGameFolder(p) => format!(
                 "Ai ales folderul cu fisierele brute ale jocului:\r\n{}\r\n\r\n\
                  Aici se afla game_scarlett_master.exe, NU folderul unui port (launcher).\r\n\
-                 Alege folderul in care ai victory-amd.exe, vodka.exe, Clancy, Larp sau MiniXS.\r\n\
-                 Daca nu ai inca un port instalat, descarca pachetul plug & play gta6-victory-bogdy-ro de pe GitHub.",
+                 Alege folderul in care ai victory-amd.exe, larp-launcher.exe, vodka.exe, Clancy, Larp sau MiniXS.",
                 p.display()
             ),
             Self::NotFound(p) => format!(
-                "Nu am gasit niciun port compatibil (VIctory-Bogdy, VODKA, VODKA-RDNA, Clancy, LarpCity sau MiniXS) in:\r\n{}",
+                "Nu am gasit niciun port compatibil (VIctory-Bogdy, larp-more-better, VODKA, VODKA-RDNA, Clancy, LarpCity sau MiniXS) in:\r\n{}",
                 p.display()
             ),
         }
@@ -216,6 +218,30 @@ fn is_reparse_point(path: &Path) -> bool {
         .unwrap_or(false)
 }
 
+fn is_lmb_root(dir: &Path) -> bool {
+    (has_file(dir, "larp-launcher.exe")
+        || has_file(dir, "lmb.toml")
+        || has_file(dir, "recomplauncher.json"))
+        && (has_file(dir, "bin\\larp.exe") || has_file(dir, "bin\\larp-znver5.exe"))
+}
+
+fn lmb_target(root_dir: &Path) -> PortTarget {
+    let dll_dir = root_dir.join("bin");
+    let exe = if has_file(root_dir, "bin\\larp.exe") {
+        root_dir.join("bin\\larp.exe")
+    } else {
+        root_dir.join("bin\\larp-znver5.exe")
+    };
+    PortTarget {
+        variant: PortVariant::LarpMoreBetter,
+        root_dir: root_dir.to_path_buf(),
+        tr_dir: dll_dir.join("tr_yama"),
+        dll_dir,
+        dll_name: "winmm.dll",
+        port_exe: exe,
+    }
+}
+
 /// Resolves an exact port folder (does NOT climb parents).
 pub fn resolve_port_dir(base_dir: &Path) -> Result<PortTarget, ResolveError> {
     if !base_dir.is_dir() {
@@ -274,6 +300,23 @@ pub fn resolve_port_dir(base_dir: &Path) -> Result<PortTarget, ResolveError> {
             dll_name: "winmm.dll",
             port_exe: exe,
         });
+    }
+
+    if is_lmb_root(base_dir) {
+        return Ok(lmb_target(base_dir));
+    }
+
+    if (has_file(base_dir, "larp.exe") || has_file(base_dir, "larp-znver5.exe"))
+        && base_dir
+            .file_name()
+            .and_then(|n| n.to_str())
+            .is_some_and(|n| n.eq_ignore_ascii_case("bin"))
+    {
+        if let Some(parent) = base_dir.parent() {
+            if is_lmb_root(parent) {
+                return Ok(lmb_target(parent));
+            }
+        }
     }
 
     if has_file(base_dir, "larp.exe")
@@ -851,6 +894,24 @@ mod tests {
         assert_eq!(t.variant, PortVariant::LarpCity);
         assert_eq!(t.dll_path(), bin.join("winmm.dll"));
         assert_eq!(t.tr_dir, bin.join("tr_yama"));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn resolves_larp_more_better_launcher_and_bin() {
+        let d = temp_dir("lmb");
+        let bin = d.join("bin");
+        fs::create_dir_all(&bin).unwrap();
+        let launcher = d.join("larp-launcher.exe");
+        let larp_exe = bin.join("larp.exe");
+        fs::write(&launcher, b"mz").unwrap();
+        fs::write(&larp_exe, b"mz").unwrap();
+        let t1 = resolve_user_selection(&launcher).unwrap();
+        let t2 = resolve_user_selection(&larp_exe).unwrap();
+        assert_eq!(t1.variant, PortVariant::LarpMoreBetter);
+        assert_eq!(t2.variant, PortVariant::LarpMoreBetter);
+        assert_eq!(t1.dll_path(), bin.join("winmm.dll"));
+        assert_eq!(t1.tr_dir, bin.join("tr_yama"));
         let _ = fs::remove_dir_all(&d);
     }
 
