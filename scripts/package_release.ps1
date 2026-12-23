@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "v1.31",
+    [string]$Version = "v1.32",
     [string]$PrebuiltDll = "",
     [string]$SignCertThumbprint = "",
     [string]$TimestampUrl = ""
@@ -124,6 +124,7 @@ Get-ChildItem -Path $StageDir -Recurse -File | Sort-Object FullName | ForEach-Ob
 }
 $hashLines | Set-Content -LiteralPath "$StageDir\SHA256SUMS.txt" -Encoding UTF8
 
+$ProgressPreference = 'SilentlyContinue'
 Compress-Archive -Path "$StageDir\*" -DestinationPath $ZipPath -CompressionLevel Optimal
 Remove-Item -LiteralPath $StageDir -Recurse -Force
 
