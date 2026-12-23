@@ -19,7 +19,7 @@ Instaleaza sau dezinstaleaza modul de localizare in romana fara modificarea fisi
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
-    [ValidateSet("Auto", "VODKA", "VODKA-RDNA", "VictoryBogdy", "LarpMoreBetter", "Clancy", "LarpCity", "MiniXS", "Darner", "Leila")]
+    [ValidateSet("Auto", "VODKA", "VODKA-RDNA", "VictoryBogdy", "Aura", "LarpMoreBetter", "Clancy", "LarpCity", "MiniXS", "Darner", "Leila")]
     [string]$Variant = "Auto",
 
     [string]$TargetDir = "",
@@ -81,6 +81,8 @@ function Resolve-TargetLayout {
             }
         } elseif ((Test-Path -LiteralPath (Join-Path $BaseDir "victory-amd.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "victory.exe"))) {
             $detected = "VictoryBogdy"
+        } elseif ((Test-Path -LiteralPath (Join-Path $BaseDir "engine\aura.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "bin\aura.exe")) -or ((Test-Path -LiteralPath (Join-Path $BaseDir "aura.cmd")) -and (Test-Path -LiteralPath (Join-Path $BaseDir "Aura Launcher.exe")))) {
+            $detected = "Aura"
         } elseif ((Test-Path -LiteralPath (Join-Path $BaseDir "Clancy Launcher.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "bin\clancy.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "clancy.exe"))) {
             $detected = "Clancy"
         } elseif (((Test-Path -LiteralPath (Join-Path $BaseDir "larp-launcher.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "lmb.toml"))) -and ((Test-Path -LiteralPath (Join-Path $BaseDir "bin\larp.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "bin\larp-znver5.exe")))) {
@@ -124,6 +126,17 @@ function Resolve-TargetLayout {
                 DllName    = "gta6_ro.dll"
                 TrDestDir  = (Join-Path $modsDir "tr_yama")
                 Note       = "Porneste jocul normal (VODKA Launcher / GTA6-VODKA-PC.exe / play.ps1). Verifica sa nu fie debifate Native Mods."
+            }
+        }
+        "Aura" {
+            $modsDir = Join-Path $BaseDir "mods"
+            return [PSCustomObject]@{
+                Variant    = $detected
+                DllMode    = "mods"
+                DllDestDir = $modsDir
+                DllName    = "gta6_ro.dll"
+                TrDestDir  = (Join-Path $modsDir "tr_yama")
+                Note       = "Porneste jocul din Aura Launcher.exe (sau aura.cmd). Modul este activ nativ in mods\gta6_ro.dll."
             }
         }
         "Clancy" {

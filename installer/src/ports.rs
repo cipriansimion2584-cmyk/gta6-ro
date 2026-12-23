@@ -47,6 +47,7 @@ pub enum PortVariant {
     LarpMoreBetter,
     VodkaRdna,
     Vodka,
+    Aura,
     Clancy,
     LarpCity,
     MiniXS,
@@ -61,6 +62,7 @@ impl PortVariant {
             Self::LarpMoreBetter => "larp-more-better",
             Self::VodkaRdna => "VODKA-RDNA",
             Self::Vodka => "VODKA",
+            Self::Aura => "AURA",
             Self::Clancy => "Clancy",
             Self::LarpCity => "LarpCity",
             Self::MiniXS => "MiniXS",
@@ -76,6 +78,7 @@ impl PortVariant {
             Self::Vodka | Self::VodkaRdna => {
                 "Porneste jocul normal (VODKA Launcher / GTA6-VODKA-PC.exe / play.ps1). Verifica doar sa nu fie debifate Native Mods in VODKA Launcher."
             }
+            Self::Aura => "Porneste jocul din Aura Launcher.exe (sau aura.cmd). Modul este activ nativ in mods\\gta6_ro.dll.",
             Self::Clancy => "Porneste jocul normal din Clancy Launcher.exe / Clancy.cmd.",
             Self::LarpCity => "Important la LarpCity: tine dezactivat MFG Unlocker din tasta F10 cand folosesti winmm.dll.",
             Self::MiniXS => "Porneste jocul normal din MiniXS.exe.",
@@ -178,7 +181,7 @@ impl ResolveError {
                 p.display()
             ),
             Self::NotFound(p) => format!(
-                "Nu am gasit niciun port compatibil (VIctory-Bogdy, larp-more-better, VODKA, VODKA-RDNA, Clancy, LarpCity sau MiniXS) in:\r\n{}",
+                "Nu am gasit niciun port compatibil (VIctory-Bogdy, larp-more-better, VODKA, VODKA-RDNA, AURA, Clancy, LarpCity sau MiniXS) in:\r\n{}",
                 p.display()
             ),
         }
@@ -431,6 +434,29 @@ pub fn resolve_port_dir(base_dir: &Path) -> Result<PortTarget, ResolveError> {
             tr_dir: dll_dir.join("tr_yama"),
             dll_dir,
             dll_name,
+            port_exe: exe,
+        });
+    }
+
+    if has_file(base_dir, "engine\\aura.exe")
+        || has_file(base_dir, "bin\\aura.exe")
+        || (has_file(base_dir, "aura.cmd")
+            && (has_file(base_dir, "Aura Launcher.exe") || has_file(base_dir, "bin\\launch-aura.ps1")))
+    {
+        let exe = if has_file(base_dir, "engine\\aura.exe") {
+            base_dir.join("engine\\aura.exe")
+        } else if has_file(base_dir, "bin\\aura.exe") {
+            base_dir.join("bin\\aura.exe")
+        } else {
+            base_dir.join("Aura Launcher.exe")
+        };
+        let mods = base_dir.join("mods");
+        return Ok(PortTarget {
+            variant: PortVariant::Aura,
+            root_dir: base_dir.to_path_buf(),
+            dll_dir: mods.clone(),
+            dll_name: "gta6_ro.dll",
+            tr_dir: mods.join("tr_yama"),
             port_exe: exe,
         });
     }
@@ -923,6 +949,13 @@ fn expected_process_names(target: &PortTarget) -> Vec<String> {
                 }
             }
         }
+        PortVariant::Aura => {
+            for extra in ["aura.exe", "aura launcher.exe"] {
+                if !names.iter().any(|n| n == extra) {
+                    names.push(extra.to_string());
+                }
+            }
+        }
         _ => {}
     }
     names
@@ -983,7 +1016,12 @@ fn cleanup_legacy_mod_files(target: &PortTarget, ini_preserved: &mut bool) -> Re
     }
     let mut cleaned = false;
 
-    for candidate in [target.root_dir.join("winmm.dll"), target.dll_dir.join("winmm.dll")] {
+    for candidate in [
+        target.root_dir.join("winmm.dll"),
+        target.dll_dir.join("winmm.dll"),
+        target.root_dir.join("engine").join("winmm.dll"),
+        target.root_dir.join("bin").join("winmm.dll"),
+    ] {
         if candidate.is_file() {
             if let Ok(bytes) = fs::read(&candidate) {
                 if is_gta6_ro_dll_bytes(&bytes) {
@@ -1267,17 +1305,29 @@ pub fn diagnose_port(target: &PortTarget, expected_dll_sha: Option<[u8; 32]>) ->
     }
 
     if target.dll_name == "gta6_ro.dll" {
-        let old_winmm = target.root_dir.join("winmm.dll");
-        if old_winmm.is_file() && fs::read(&old_winmm).is_ok_and(|b| is_gta6_ro_dll_bytes(&b)) {
-            has_warn = true;
-            lines.push(format!(
-                "[ATENTIE] Gasit vechi {} langa modul din mods\\. Apasa INSTALEAZA / ACTUALIZEAZA pentru curatare automata!",
-                old_winmm.display()
-            ));
+        for old_winmm in [
+            target.root_dir.join("winmm.dll"),
+            target.root_dir.join("engine").join("winmm.dll"),
+            target.root_dir.join("bin").join("winmm.dll"),
+        ] {
+            if old_winmm.is_file() && fs::read(&old_winmm).is_ok_and(|b| is_gta6_ro_dll_bytes(&b)) {
+                has_warn = true;
+                lines.push(format!(
+                    "[ATENTIE] Gasit vechi {} langa modul din mods\\. Apasa INSTALEAZA / ACTUALIZEAZA pentru curatare automata!",
+                    old_winmm.display()
+                ));
+            }
         }
     }
 
-    if matches!(target.variant, PortVariant::Vodka | PortVariant::VodkaRdna) {
+    if target.variant == PortVariant::Aura {
+        let play_log = target.root_dir.join("logs").join("play.log");
+        if let Ok(txt) = fs::read_to_string(&play_log) {
+            if txt.contains("gta6_ro") {
+                lines.push("[OK] AURA logs\\play.log confirma incarcarea mods\\gta6_ro.dll.".to_string());
+            }
+        }
+    } else if matches!(target.variant, PortVariant::Vodka | PortVariant::VodkaRdna) {
         for (cfg_path, cfg) in vodka_matching_configs(&target.root_dir) {
             if extract_json_bool(&cfg, "disableNativeMods") == Some(true) {
                 has_error = true;
@@ -1599,5 +1649,58 @@ mod tests {
 
         let _ = fs::remove_dir_all(&d);
         let _ = fs::remove_dir_all(&custom_mods);
+    }
+
+    #[test]
+    fn resolves_aura_v116_and_legacy_v10x_and_installs_into_mods() {
+        let d = temp_dir("aura_v116");
+        fs::create_dir_all(d.join("engine")).unwrap();
+        fs::create_dir_all(d.join("bin")).unwrap();
+        fs::write(d.join("Aura Launcher.exe"), b"mz").unwrap();
+        fs::write(d.join("aura.cmd"), b"@echo off\n").unwrap();
+        fs::write(d.join("bin").join("launch-aura.ps1"), b"# aura").unwrap();
+        let engine_exe = d.join("engine").join("aura.exe");
+        fs::write(&engine_exe, b"mz").unwrap();
+
+        let target = resolve_user_selection(&engine_exe).unwrap();
+        assert_eq!(target.variant, PortVariant::Aura);
+        assert_eq!(target.root_dir, d);
+        assert_eq!(target.dll_name, "gta6_ro.dll");
+        assert_eq!(target.dll_path(), d.join("mods").join("gta6_ro.dll"));
+        assert_eq!(target.tr_dir, d.join("mods").join("tr_yama"));
+
+        // Install only story subtitles + missions and verify cleanup of stray engine\winmm.dll
+        fs::write(d.join("engine").join("winmm.dll"), b"MZ...[gta6-ro] active...").unwrap();
+        let blob = pack_entries(&[
+            ("winmm.dll", b"aura_ro_dll"),
+            ("tr_yama/06_story_subtitles.tsv", b"a\tb\n"),
+            ("tr_yama/04_missions_gameplay.tsv", b"c\td\n"),
+            ("tr_yama/tr_yama.ini", b"enabled = true\n"),
+        ]);
+        let entries = crate::archive_fmt::unpack_entries(&blob).unwrap();
+        let rep = install_to_port_selective(
+            &target,
+            &entries,
+            &["06_story_subtitles.tsv", "04_missions_gameplay.tsv"],
+            |_, _| {},
+        )
+        .unwrap();
+        assert!(rep.migrated_legacy);
+        assert_eq!(rep.tsv_written, 2);
+        assert!(!d.join("engine").join("winmm.dll").exists());
+        assert!(d.join("mods").join("gta6_ro.dll").is_file());
+
+        fs::write(
+            target.log_path(),
+            "[gta6-ro] hook installed\n[gta6-ro] first Romanian translation served\n",
+        )
+        .unwrap();
+        let diag = diagnose_port(&target, Some(sha256(b"aura_ro_dll")));
+        assert_eq!(diag.overall, CheckLevel::Ok);
+
+        uninstall_from_port(&target).unwrap();
+        assert!(!target.dll_path().exists());
+        assert!(!target.tr_dir.exists());
+        let _ = fs::remove_dir_all(&d);
     }
 }

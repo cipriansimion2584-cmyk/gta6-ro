@@ -22,7 +22,7 @@ Traducere completa in limba romana pentru **Grand Theft Auto VI (PC)** — **572
 1. **Inchide jocul si launcherul** (daca sunt deschise), apoi da dublu click pe **`GTA6-RO-Setup.exe`**.
    - *Daca Windows afiseaza fereastra albastra „Windows protected your PC” (SmartScreen): apasa **More info** -> **Run anyway**. Apare doar pentru ca aplicatia este gratuita/open-source si nu are certificat comercial platit.*
 2. **Alege portul** din lista de sus (instalatorul gaseste automat porturile din PC, inclusiv din scurtaturile de pe Desktop / Start Menu).
-   - *Daca nu apare automat, apasa **Alege manual (.exe)...** si selecteaza executabilul portului (ex: `vodka.exe`, `victory-amd.exe`, `PLAY.cmd`, `larp-launcher.exe`) — **NU** `game_scarlett_master.exe`!*
+   - *Daca nu apare automat, apasa **Alege manual (.exe)...** si selecteaza executabilul portului (ex: `vodka.exe`, `victory-amd.exe`, `Aura Launcher.exe`, `PLAY.cmd`, `larp-launcher.exe`) — **NU** `game_scarlett_master.exe`!*
 3. **Lasa bifate toate traducerile** *(sau apasa **Doar Poveste** daca vrei meniurile in engleza)* si apasa **`INSTALEAZA / ACTUALIZEAZA`**.
    - *Ai mai multe porturi instalate? Poti folosi direct **`Instaleaza / Actualizeaza in TOATE`**.*
    - Cand vezi mesajul **`GATA — GTA VI in Limba Romana` (`100%`)**, inchide instalatorul si porneste jocul normal!
@@ -39,6 +39,7 @@ Modul **`gta6-ro`** nu gazduieste si nu distribuie fisiere ale porturilor. Insta
 | :--- | :--- | :--- |
 | **VODKA** (`v0.7.7+ – v0.9.0+`) & **VODKA-RDNA** | `mods\gta6_ro.dll` + `mods\tr_yama\` *(suporta si `modsDir` custom)* | Testat & confirmat live |
 | **VIctory-Bogdy** (`v2.7+ – v3.1.0+`) | `mods\gta6_ro.dll` + `mods\tr_yama\` *(migrare automata de pe `winmm.dll`)* | Testat & confirmat live |
+| **AURA** (`v1.0.x – v1.1.6+`) | `mods\gta6_ro.dll` + `mods\tr_yama\` *(compatibil `Aura Launcher.exe` & `aura.cmd`)* | Suportat nativ |
 | **VIctory-Bogdy** (`v2.4` / build vechi fara `mods\`) | `winmm.dll` + `tr_yama\` in folderul portului | Compatibil |
 | **larp-more-better** (`v0.8.1+`) | `bin\winmm.dll` + `bin\tr_yama\` *(nota AMD RX 6000: upstream `0.8.1` are bug GPU `0x887A0006`)* | Compatibil |
 | **Clancy / LarpCity / MiniXS / AmericasLauncher** | `winmm.dll` + `tr_yama\` in folderul executabilului portului | Compatibil |
@@ -99,6 +100,7 @@ Traducerea este si ramane **100% gratuita** pentru toata lumea:
 ### Instalare manuala din `GTA6-RO-v*.zip` (`INSTALEAZA.cmd`)
 Poti rula `INSTALEAZA.cmd` sau `scripts/install.ps1` (care detecteaza automat portul) ori copia manual:
 - **VODKA / VODKA-RDNA:** copiaza `VODKA_si_VODKA-RDNA\mods\gta6_ro.dll` + folderul `tr_yama\` in `mods\` *(si asigura-te ca `Disable Native Mods` e oprit)*.
+- **AURA (`v1.0.x – v1.1.6+`):** copiaza `VODKA_si_VODKA-RDNA\mods\gta6_ro.dll` + folderul `tr_yama\` in `mods\` *(in folderul unde ai `Aura Launcher.exe` / `aura.cmd` — NU pune `winmm.dll` in `engine\`)*.
 - **VIctory-Bogdy (`V2.7+ / V3.x` cu `mods\`):** copiaza `VODKA_si_VODKA-RDNA\mods\gta6_ro.dll` + folderul `tr_yama\` in `mods\` *(si sterge eventualul `winmm.dll` vechi din radacina)*.
 - **VIctory-Bogdy (build vechi fara `mods\`):** copiaza `LarpCity_MiniXS_VictoryBogdy\winmm.dll` + `tr_yama\` langa `victory-amd.exe`.
 - **larp-more-better (`v0.8.1+`):** copiaza `LarpCity_MiniXS_VictoryBogdy\winmm.dll` + `tr_yama\` in `bin\` (langa `larp.exe` / `larp-znver5.exe`).

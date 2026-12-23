@@ -597,9 +597,9 @@ fn run_scan(hwnd: HWND, initial: bool) {
 fn browse_for_port(hwnd: HWND) {
     let mut file_buf = vec![0u16; 1024];
     let filter = wide(
-        "Port GTA VI (*.exe;*.cmd)\0victory-amd.exe;victory.exe;VIctory-Bogdy-Launcher.exe;vodka.exe;vodka-znver5.exe;vodka-launcher.exe;GTA6-VODKA-PC.exe;GTA6-VODKA-RDNA-PC.exe;GTA6-VictoryBogdy-PC.exe;PLAY.cmd;JUGAR.cmd;larp-launcher.exe;*.exe;*.cmd\0Toate fisierele (*.*)\0*.*\0\0",
+        "Port GTA VI (*.exe;*.cmd)\0victory-amd.exe;victory.exe;VIctory-Bogdy-Launcher.exe;vodka.exe;vodka-znver5.exe;vodka-launcher.exe;GTA6-VODKA-PC.exe;GTA6-VODKA-RDNA-PC.exe;GTA6-VictoryBogdy-PC.exe;Aura Launcher.exe;aura.exe;aura.cmd;PLAY.cmd;JUGAR.cmd;larp-launcher.exe;*.exe;*.cmd\0Toate fisierele (*.*)\0*.*\0\0",
     );
-    let title = wide("Selecteaza executabilul portului (ex: victory-amd.exe, vodka.exe, PLAY.cmd)");
+    let title = wide("Selecteaza executabilul portului (ex: victory-amd.exe, vodka.exe, Aura Launcher.exe, PLAY.cmd)");
 
     let mut ofn: OPENFILENAMEW = unsafe { zeroed() };
     ofn.lStructSize = size_of::<OPENFILENAMEW>() as u32;
