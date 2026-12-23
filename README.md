@@ -4,6 +4,8 @@ Traducere completa in limba romana pentru **Grand Theft Auto VI (PC)** — **572
 
 > **Live-uri GTA VI in Romana, update-uri noi si ajutor la instalare pe TikTok:**
 > **[Urmareste @cipriansimi pe TikTok](https://www.tiktok.com/@cipriansimi)**
+>
+> **Proiectul este 100% gratuit.** Daca vrei sa sustii munca si update-urile viitoare: **[PayPal (paypal.me/5imy)](https://paypal.me/5imy)**
 
 ---
 
@@ -82,6 +84,17 @@ Statisticile si progresul porturilor pot fi urmarite pe **[PortWatch VI](https:/
   Fonturile jocului nu contin aceste caractere si ar afisa patratele goale (`[]`) in locul lor. Folosind `a, i, s, t`, textele se citesc curat in toate meniurile si subtitrarile.
 - **Cum sterg modul?**
   Apasa **`Dezinstaleaza`** in `GTA6-RO-Setup.exe` (sau sterge manual `winmm.dll` / `mods\gta6_ro.dll` si `tr_yama\`). Salvarile jocului raman intacte.
+
+---
+
+## Sustine proiectul (Optional)
+
+Traducerea **GTA VI in Limba Romana** (`572.131` de linii) este si ramane **100% gratuita** pentru toata lumea.
+Daca iti place modul si vrei sa sustii dezvoltarea, testarea si update-urile viitoare:
+- **PayPal:** https://paypal.me/5imy
+- **TikTok:** https://www.tiktok.com/@cipriansimi
+
+Multumesc tuturor celor care testeaza, raporteaza greseli si dau mai departe proiectul!
 
 ---
 
