@@ -49,7 +49,7 @@ Modul **`gta6-ro`** este compatibil cu urmatoarele porturi PC *(proiectele de po
 
 | Port PC | Versiuni & Status |
 | :--- | :--- |
-| **larp-more-better** | Compatibil inclusiv cu **`v0.8.1+`** (`bin\larp.exe` / `bin\larp-znver5.exe`) — detectie automata |
+| **larp-more-better** | Compatibil inclusiv cu **`v0.8.1+`** (`bin\larp.exe` / `bin\larp-znver5.exe`) — detectie automata *(pe AMD RX 6000 / RDNA 2, upstream `0.8.1` are bug GPU `0x887A0006`; pentru AMD recomandam `VIctory-Bogdy` sau `VODKA`)* |
 | **VIctory-Bogdy** | Compatibil cu **`v2.4+` – `v3.1.0+`** — testat si confirmat live |
 | **VODKA** | Compatibil cu **`v0.7.7+` – `v0.9.0+`** — testat si confirmat live |
 | **VODKA-RDNA** | Compatibil cu **`v1.4+`** — testat si confirmat live |
