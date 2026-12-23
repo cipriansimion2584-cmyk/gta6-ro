@@ -63,6 +63,7 @@ const WM_DRAWITEM: u32 = 0x002B;
 const WM_APP: u32 = 0x8000;
 const WM_INSTALL_PROGRESS: u32 = WM_APP + 1;
 const WM_INSTALL_DONE: u32 = WM_APP + 2;
+const WM_INSTALL_ALL_DONE: u32 = WM_APP + 3;
 
 const PBM_SETRANGE: u32 = 0x0401;
 const PBM_SETPOS: u32 = 0x0402;
@@ -117,6 +118,7 @@ const ID_LBL_SEC_CATS: isize = 116;
 const ID_BTN_SEL_ALL: isize = 117;
 const ID_BTN_SEL_SUB: isize = 118;
 const ID_BTN_DONATE: isize = 119;
+const ID_BTN_INSTALL_ALL: isize = 120;
 const ID_CHK_CAT_BASE: isize = 200;
 
 const fn rgb(r: u8, g: u8, b: u8) -> u32 {
@@ -504,7 +506,7 @@ fn refresh_ui_selection(hwnd: HWND) {
 }
 
 fn populate_ports_list(hwnd: HWND, new_ports: Vec<PortTarget>, select_root: Option<&PathBuf>) {
-    let list_info: Option<(Vec<String>, Option<usize>)> = STATE.with(|cell| {
+    let list_info: Option<(Vec<String>, Option<usize>, usize)> = STATE.with(|cell| {
         let mut guard = cell.borrow_mut();
         let st = guard.as_mut()?;
         st.ports = new_ports;
@@ -517,7 +519,18 @@ fn populate_ports_list(hwnd: HWND, new_ports: Vec<PortTarget>, select_root: Opti
             } else {
                 "[Neinstalat]"
             };
-            labels.push(format!("{}  {} — {}", tag, p.variant.display_name(), p.root_dir.display()));
+            let mode = if p.dll_name == "gta6_ro.dll" {
+                "mods\\gta6_ro.dll"
+            } else {
+                "winmm.dll"
+            };
+            labels.push(format!(
+                "{}  {} ({}) — {}",
+                tag,
+                p.variant.display_name(),
+                mode,
+                p.root_dir.display()
+            ));
             if select_root.is_some_and(|r| r == &p.root_dir) {
                 pick_idx = Some(i);
             }
@@ -526,10 +539,10 @@ fn populate_ports_list(hwnd: HWND, new_ports: Vec<PortTarget>, select_root: Opti
             pick_idx = Some(0);
         }
         st.selected_idx = pick_idx;
-        Some((labels, pick_idx))
+        Some((labels, pick_idx, st.ports.len()))
     });
 
-    if let Some((labels, pick_idx)) = list_info {
+    if let Some((labels, pick_idx, total)) = list_info {
         let list_hwnd = unsafe { GetDlgItem(hwnd, ID_LIST_PORTS as i32) };
         unsafe { SendMessageW(list_hwnd, LB_RESETCONTENT, 0, 0) };
         for label in labels {
@@ -538,6 +551,16 @@ fn populate_ports_list(hwnd: HWND, new_ports: Vec<PortTarget>, select_root: Opti
         }
         if let Some(i) = pick_idx {
             unsafe { SendMessageW(list_hwnd, LB_SETCURSEL, i, 0) };
+        }
+        let all_btn = unsafe { GetDlgItem(hwnd, ID_BTN_INSTALL_ALL as i32) };
+        let all_lbl = wide(&if total >= 2 {
+            format!("Instaleaza / Actualizeaza in TOATE ({total})")
+        } else {
+            "Instaleaza in TOATE (multi-port)".to_string()
+        });
+        unsafe {
+            SetWindowTextW(all_btn, all_lbl.as_ptr());
+            EnableWindow(all_btn, if total >= 2 { 1 } else { 0 });
         }
     }
 
@@ -553,7 +576,7 @@ fn run_scan(hwnd: HWND, initial: bool) {
     let count = ports.len();
     populate_ports_list(hwnd, ports, None);
     let scope_note = if initial {
-        "Locatii standard verificate: C:\\Games, D:\\Games, %USERPROFILE%\\Games|Desktop|Downloads si %LOCALAPPDATA%\\AmericasLauncher."
+        "Cautare rapida: config-uri VODKA / VIctory-Bogdy, scurtaturi Desktop & Start Menu si foldere Games."
     } else {
         "Scanare extinsa finalizata pe partitiile locale fixe."
     };
@@ -574,9 +597,9 @@ fn run_scan(hwnd: HWND, initial: bool) {
 fn browse_for_port(hwnd: HWND) {
     let mut file_buf = vec![0u16; 1024];
     let filter = wide(
-        "Port GTA VI (*.exe)\0victory-amd.exe;victory.exe;larp-launcher.exe;vodka.exe;Clancy Launcher.exe;clancy.exe;larp.exe;MiniXS.exe;*.exe\0Toate fisierele (*.*)\0*.*\0\0",
+        "Port GTA VI (*.exe;*.cmd)\0victory-amd.exe;victory.exe;VIctory-Bogdy-Launcher.exe;vodka.exe;vodka-znver5.exe;vodka-launcher.exe;GTA6-VODKA-PC.exe;GTA6-VODKA-RDNA-PC.exe;GTA6-VictoryBogdy-PC.exe;PLAY.cmd;JUGAR.cmd;larp-launcher.exe;*.exe;*.cmd\0Toate fisierele (*.*)\0*.*\0\0",
     );
-    let title = wide("Selecteaza executabilul portului (ex: victory-amd.exe, larp-launcher.exe, vodka.exe)");
+    let title = wide("Selecteaza executabilul portului (ex: victory-amd.exe, vodka.exe, PLAY.cmd)");
 
     let mut ofn: OPENFILENAMEW = unsafe { zeroed() };
     ofn.lStructSize = size_of::<OPENFILENAMEW>() as u32;
@@ -629,6 +652,7 @@ fn browse_for_port(hwnd: HWND) {
 
 fn set_controls_busy(hwnd: HWND, busy: bool) {
     let en = if busy { 0 } else { 1 };
+    let has_multi = STATE.with(|cell| cell.borrow().as_ref().is_some_and(|s| s.ports.len() >= 2));
     unsafe {
         for id in [
             ID_LIST_PORTS,
@@ -642,6 +666,10 @@ fn set_controls_busy(hwnd: HWND, busy: bool) {
         ] {
             EnableWindow(GetDlgItem(hwnd, id as i32), en);
         }
+        EnableWindow(
+            GetDlgItem(hwnd, ID_BTN_INSTALL_ALL as i32),
+            if !busy && has_multi { 1 } else { 0 },
+        );
         for i in 0..TSV_CATEGORIES.len() {
             EnableWindow(GetDlgItem(hwnd, (ID_CHK_CAT_BASE + i as isize) as i32), en);
         }
@@ -757,6 +785,94 @@ fn do_install(hwnd: HWND) {
     });
 }
 
+fn do_install_all(hwnd: HWND) {
+    let selected_files = read_selected_categories(hwnd);
+    if selected_files.is_empty() {
+        msgbox(
+            hwnd,
+            "Nicio categorie selectata",
+            "Bifeaza cel putin una dintre cele 7 categorii de traducere inainte de instalare.",
+            MB_OK | MB_ICONWARNING,
+        );
+        return;
+    }
+
+    let targets = STATE.with(|cell| {
+        let mut guard = cell.borrow_mut();
+        let st = guard.as_mut()?;
+        if st.is_installing || st.ports.len() < 2 {
+            return None;
+        }
+        st.is_installing = true;
+        st.status_color = COL_ACCENT;
+        Some(st.ports.clone())
+    });
+    let Some(targets) = targets else {
+        return;
+    };
+
+    set_controls_busy(hwnd, true);
+    set_progress(hwnd, 5);
+    let sw = wide("Se instaleaza in toate porturile detectate...");
+    unsafe {
+        let status_hwnd = GetDlgItem(hwnd, ID_LBL_STATUS as i32);
+        SetWindowTextW(status_hwnd, sw.as_ptr());
+        InvalidateRect(status_hwnd, ptr::null(), 1);
+    }
+
+    let hwnd_raw = hwnd as usize;
+    std::thread::spawn(move || {
+        let post_prog = |pct: u8, msg: &str| {
+            let boxed = Box::into_raw(Box::new(msg.to_string())) as LPARAM;
+            unsafe {
+                PostMessageW(hwnd_raw as HWND, WM_INSTALL_PROGRESS, pct as WPARAM, boxed);
+            }
+        };
+
+        post_prog(8, "Se dezarhiveaza pachetul intern (29 MB)...");
+        let results: Result<Vec<(PortTarget, Result<InstallReport, String>)>, String> =
+            match payload::get_payload() {
+                Ok(entries) => {
+                    let total = targets.len();
+                    let mut out = Vec::with_capacity(total);
+                    for (idx, t) in targets.into_iter().enumerate() {
+                        let base_pct = (15 + (idx * 80) / total) as u8;
+                        post_prog(
+                            base_pct,
+                            &format!(
+                                "[{}/{}] Se instaleaza in {} ({})...",
+                                idx + 1,
+                                total,
+                                t.variant.display_name(),
+                                t.root_dir.display()
+                            ),
+                        );
+                        let res = install_to_port_selective(&t, entries, &selected_files, |p, msg| {
+                            let step = base_pct.saturating_add(((p as usize * 75) / (total * 100)) as u8);
+                            post_prog(
+                                step.min(95),
+                                &format!(
+                                    "[{}/{}] {} — {msg}",
+                                    idx + 1,
+                                    total,
+                                    t.variant.display_name()
+                                ),
+                            );
+                        });
+                        out.push((t, res));
+                    }
+                    Ok(out)
+                }
+                Err(e) => Err(e),
+            };
+
+        let boxed = Box::into_raw(Box::new(results)) as LPARAM;
+        unsafe {
+            PostMessageW(hwnd_raw as HWND, WM_INSTALL_ALL_DONE, 0, boxed);
+        }
+    });
+}
+
 fn do_diagnose(hwnd: HWND) {
     let target = STATE.with(|cell| {
         let guard = cell.borrow();
@@ -837,7 +953,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
             create_ctrl(
                 hwnd,
                 "STATIC",
-                "GTA VI in Limba Romana (v1.33)",
+                "GTA VI in Limba Romana (v1.34)",
                 SS_NOPREFIX,
                 24,
                 16,
@@ -911,6 +1027,19 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
                 185,
                 30,
                 ID_BTN_BROWSE,
+                font_body,
+                dpi,
+            );
+            create_ctrl(
+                hwnd,
+                "BUTTON",
+                "Instaleaza in TOATE (multi-port)",
+                WS_TABSTOP | BS_PUSHBUTTON,
+                380,
+                210,
+                312,
+                30,
+                ID_BTN_INSTALL_ALL,
                 font_body,
                 dpi,
             );
@@ -1289,6 +1418,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
                 (ID_BTN_SEL_ALL, BN_CLICKED) => apply_category_preset(hwnd, false),
                 (ID_BTN_SEL_SUB, BN_CLICKED) => apply_category_preset(hwnd, true),
                 (ID_BTN_INSTALL, BN_CLICKED) => do_install(hwnd),
+                (ID_BTN_INSTALL_ALL, BN_CLICKED) => do_install_all(hwnd),
                 (ID_BTN_DIAG, BN_CLICKED) => do_diagnose(hwnd),
                 (ID_BTN_UNINSTALL, BN_CLICKED) => do_uninstall(hwnd),
                 (ID_BTN_TIKTOK, BN_CLICKED) => open_url(hwnd, "https://www.tiktok.com/@cipriansimi"),
@@ -1377,13 +1507,18 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
                         } else {
                             "Configuratia implicita tr_yama.ini a fost instalata."
                         };
+                        let mig_note = if rep.migrated_legacy {
+                            "\r\n• Migrare curata: vechiul winmm.dll / tr_yama din radacina a fost curatat -> activ pe mods\\."
+                        } else {
+                            ""
+                        };
                         let ok_msg = format!(
                             "INSTALARE REUSITA! (100%)\r\n\r\n\
                              • Port: {}\r\n\
                              • DLL verificat (SHA-256): {}\r\n\
                              • Traduceri active ({}/7 categorii): {}\r\n\
                              • Folder traduceri: {}\r\n\
-                             • {}\r\n\
+                             • {}{}\r\n\
                              • Salvarile jocului nu au fost atinse.\r\n\r\n\
                              PAS URMATOR:\r\n{}",
                             rep.variant.display_name(),
@@ -1392,6 +1527,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
                             rep.active_labels.join(", "),
                             rep.tr_dir.display(),
                             ini_note,
+                            mig_note,
                             rep.note
                         );
                         set_log_text(hwnd, &ok_msg);
@@ -1410,6 +1546,109 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
                     msgbox(
                         hwnd,
                         "Eroare la instalare",
+                        &err,
+                        MB_OK | MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST,
+                    );
+                }
+            }
+            0
+        }
+        WM_INSTALL_ALL_DONE => {
+            let boxed = unsafe {
+                Box::from_raw(
+                    lparam as *mut Result<Vec<(PortTarget, Result<InstallReport, String>)>, String>,
+                )
+            };
+            STATE.with(|cell| {
+                if let Some(st) = cell.borrow_mut().as_mut() {
+                    st.is_installing = false;
+                }
+            });
+            set_controls_busy(hwnd, false);
+
+            match *boxed {
+                Ok(items) => {
+                    set_progress(hwnd, 100);
+                    let updated_ports = STATE.with(|cell| {
+                        cell.borrow().as_ref().map(|s| s.ports.clone()).unwrap_or_default()
+                    });
+                    populate_ports_list(hwnd, updated_ports, None);
+
+                    let mut ok_cnt = 0usize;
+                    let mut err_cnt = 0usize;
+                    let mut lines = Vec::new();
+                    for (t, r) in items {
+                        match r {
+                            Ok(rep) => {
+                                if rep.defender_blocked {
+                                    err_cnt += 1;
+                                    lines.push(format!(
+                                        "[AV BLOCAT] {} — {} (verifica Windows Security -> Protection history)",
+                                        t.variant.display_name(),
+                                        rep.dll_path.display()
+                                    ));
+                                } else {
+                                    ok_cnt += 1;
+                                    let mig = if rep.migrated_legacy { " + migrat curat la mods\\" } else { "" };
+                                    lines.push(format!(
+                                        "[OK] {} — {} ({}/7){mig}",
+                                        t.variant.display_name(),
+                                        rep.dll_path.display(),
+                                        rep.tsv_written
+                                    ));
+                                }
+                            }
+                            Err(e) => {
+                                err_cnt += 1;
+                                lines.push(format!(
+                                    "[EROARE] {} — {}",
+                                    t.variant.display_name(),
+                                    e.replace("\r\n", " ")
+                                ));
+                            }
+                        }
+                    }
+
+                    STATE.with(|cell| {
+                        if let Some(st) = cell.borrow_mut().as_mut() {
+                            st.status_color = if err_cnt == 0 { COL_OK } else { COL_WARN };
+                        }
+                    });
+                    let sw = wide(&format!(
+                        "Actualizare multi-port finalizata: {ok_cnt} reusite, {err_cnt} erori."
+                    ));
+                    unsafe {
+                        let st_h = GetDlgItem(hwnd, ID_LBL_STATUS as i32);
+                        SetWindowTextW(st_h, sw.as_ptr());
+                        InvalidateRect(st_h, ptr::null(), 1);
+                    }
+                    let summary = format!(
+                        "ACTUALIZARE TOATE PORTURILE: {ok_cnt} OK, {err_cnt} erori\r\n\r\n{}\r\n\r\n\
+                         (Salvarile jocului nu au fost atinse. Multumim pentru sustinere: paypal.me/5imy)",
+                        lines.join("\r\n")
+                    );
+                    set_log_text(hwnd, &summary);
+                    msgbox(
+                        hwnd,
+                        "Rezultat Instalare Multi-Port",
+                        &summary,
+                        MB_OK
+                            | if err_cnt == 0 {
+                                MB_ICONINFORMATION
+                            } else {
+                                MB_ICONWARNING
+                            }
+                            | MB_SETFOREGROUND
+                            | MB_TOPMOST,
+                    );
+                }
+                Err(err) => {
+                    set_progress(hwnd, 0);
+                    refresh_ui_selection(hwnd);
+                    set_log_text(hwnd, &err);
+                    msgbox(
+                        hwnd,
+                        "Eroare la instalare multi-port",
                         &err,
                         MB_OK | MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST,
                     );
@@ -1487,7 +1726,7 @@ pub fn run_gui() {
         let x = ((sw - w) / 2).max(0);
         let y = ((sh - h) / 2).max(0);
 
-        let title = wide("GTA VI in Limba Romana (GTA6-RO) — Instalator v1.33");
+        let title = wide("GTA VI in Limba Romana (GTA6-RO) — Instalator v1.34");
         let hwnd = CreateWindowExW(
             0,
             cls_name.as_ptr(),

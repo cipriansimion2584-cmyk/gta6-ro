@@ -107,13 +107,23 @@ function Resolve-TargetLayout {
     switch ($detected) {
         { $_ -in "VODKA", "VODKA-RDNA" } {
             $modsDir = Join-Path $BaseDir "mods"
+            $cfgPath = Join-Path $BaseDir "launcher-config.json"
+            if (Test-Path -LiteralPath $cfgPath -PathType Leaf) {
+                try {
+                    $cfgJson = Get-Content -LiteralPath $cfgPath -Raw | ConvertFrom-Json
+                    if ($cfgJson.paths -and -not [string]::IsNullOrWhiteSpace($cfgJson.paths.modsDir)) {
+                        $custom = $cfgJson.paths.modsDir.Trim()
+                        $modsDir = if ([System.IO.Path]::IsPathRooted($custom)) { $custom } else { Join-Path $BaseDir $custom }
+                    }
+                } catch {}
+            }
             return [PSCustomObject]@{
                 Variant    = $detected
                 DllMode    = "mods"
                 DllDestDir = $modsDir
                 DllName    = "gta6_ro.dll"
                 TrDestDir  = (Join-Path $modsDir "tr_yama")
-                Note       = "Deschide VODKA Launcher -> tab-ul Mods si verifica ca gta6_ro.dll este activ."
+                Note       = "Porneste jocul normal (VODKA Launcher / GTA6-VODKA-PC.exe / play.ps1). Verifica sa nu fie debifate Native Mods."
             }
         }
         "Clancy" {
@@ -160,6 +170,20 @@ function Resolve-TargetLayout {
             }
         }
         "VictoryBogdy" {
+            $hasNativeMods = (Test-Path -LiteralPath (Join-Path $BaseDir "mods") -PathType Container) -or
+                             (Test-Path -LiteralPath (Join-Path $BaseDir "scripts") -PathType Container) -or
+                             (Test-Path -LiteralPath (Join-Path $BaseDir "appdata") -PathType Container)
+            if ($hasNativeMods) {
+                $modsDir = Join-Path $BaseDir "mods"
+                return [PSCustomObject]@{
+                    Variant    = $detected
+                    DllMode    = "mods"
+                    DllDestDir = $modsDir
+                    DllName    = "gta6_ro.dll"
+                    TrDestDir  = (Join-Path $modsDir "tr_yama")
+                    Note       = "Instalare nativa VIctory-Bogdy (mods\gta6_ro.dll). Porneste jocul normal."
+                }
+            }
             return [PSCustomObject]@{
                 Variant    = $detected
                 DllMode    = "proxy"

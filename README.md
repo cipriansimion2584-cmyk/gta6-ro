@@ -23,9 +23,9 @@ Traducere completa in limba romana pentru **Grand Theft Auto VI (PC)** — **572
 
 1. Descarca **`GTA6-RO-Setup.exe`** din [Releases](https://github.com/cipriansimion2584-cmyk/gta6-ro/releases/latest) si verifica optional integritatea cu fisierul `.sha256` alaturat, apoi da **dublu click** pe executabil.
    - *(Executabilele open-source fara certificat comercial de semnare pot afisa avertismentul de reputatie Windows SmartScreen „Unknown publisher”. Vezi sectiunea **Securitate & Integritate** de mai jos si [SECURITY_AND_ANTIVIRUS_REMEDIATION.md](SECURITY_AND_ANTIVIRUS_REMEDIATION.md).)*
-2. Instalatorul verifica **locatiile standard de jocuri** (`C:\Games`, `D:\Games`, `%USERPROFILE%\Games|Desktop|Downloads` si `%LOCALAPPDATA%\AmericasLauncher`) si iti afiseaza in lista porturile gasite (`VIctory-Bogdy`, `larp-more-better`, `VODKA`, `VODKA-RDNA`, `Clancy`, `LarpCity`, `MiniXS`, `AmericasLauncher`).
-   - *(Daca portul tau este pe alta partitie, apasa **`Alege manual (.exe)...`** si selecteaza `victory-amd.exe`, `victory.exe`, `larp-launcher.exe`, `vodka.exe`, `larp.exe`, `clancy.exe`, `darner.exe` sau `MiniXS.exe` — **NU** `game_scarlett_master.exe`! Alternativ, poti apasa explicit **`Scaneaza discuri`**.)*
-3. **Alege ce sa fie tradus in romana (nou in `v1.27`):**
+2. Instalatorul cauta automat in **config-urile oficiale VODKA / VIctory-Bogdy, scurtaturile de pe Desktop & Start Menu si locatiile standard de jocuri** (`C:\Games`, `D:\Games`, `%USERPROFILE%\Games|Desktop|Downloads`, `%LOCALAPPDATA%\AmericasLauncher`), afisand porturile gasite si metoda activa (`mods\gta6_ro.dll` sau `winmm.dll`).
+   - *(Daca portul tau este pe alta partitie fara scurtatura, apasa **`Alege manual (.exe)...`** si selecteaza `victory-amd.exe`, `victory.exe`, `VIctory-Bogdy-Launcher.exe`, `vodka.exe`, `PLAY.cmd`, `larp-launcher.exe`, `larp.exe`, `clancy.exe`, `darner.exe` sau `MiniXS.exe` — **NU** `game_scarlett_master.exe`! Alternativ, poti apasa explicit **`Scaneaza discuri`**.)*
+3. **Alege ce sa fie tradus in romana:**
    - Toate cele **7 categorii** sunt bifate implicit (`Toate (7/7)`), dar poti debifa orice categorie vrei sa ramana in engleza (ex: apesi **`Doar Poveste`** pentru a pastra doar subtitrarile + misiunile, iar meniurile si pietonii raman in engleza):
      - `Subtitrari poveste & cutscene-uri` (`06_story_subtitles.tsv`)
      - `Obiective & indicatii misiuni` (`04_missions_gameplay.tsv`)
@@ -35,7 +35,7 @@ Traducere completa in limba romana pentru **Grand Theft Auto VI (PC)** — **572
      - `Social media & obiecte` (`05_world_items_social.tsv`)
      - `Articole stiri & documente` (`03_world_articles.tsv`)
    - *Daca debifezi ulterior o categorie deja instalata si apesi **`INSTALEAZA / ACTUALIZEAZA`**, instalatorul o elimina curat ca acea parte sa revina imediat in engleza.*
-4. Apasa butonul albastru **`INSTALEAZA / ACTUALIZEAZA`**, asteapta mesajul **`GATA — GTA VI in Limba Romana`** (`100%`) si porneste jocul normal!
+4. Apasa **`INSTALEAZA / ACTUALIZEAZA`** (sau **`Instaleaza / Actualizeaza in TOATE`** daca ai mai multe porturi), asteapta mesajul **`GATA — GTA VI in Limba Romana`** (`100%`) si porneste jocul normal! *(La trecerea de la vechiul `winmm.dll` spre `mods\gta6_ro.dll` pe `VIctory-Bogdy V2.7+`, instalatorul curata automat vechiul fisier ca sa nu existe dubluri.)*
 
 > **Nu ti-a mers din prima?** Deschide din nou `GTA6-RO-Setup.exe` si apasa **`Diagnoza (De ce nu merge?)`** — verifica automat in 1 secunda integritatea SHA-256 a fisierului `winmm.dll` / `gta6_ro.dll`, ce categorii TSV sunt active si ce scrie in `tr_yama.log`.
 >

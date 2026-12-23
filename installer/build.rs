@@ -93,7 +93,7 @@ fn main() {
         // Embed standard Windows VS_VERSION_INFO metadata so the installer carries valid PE descriptors.
         let rc_path = out_dir.join("version.rc");
         let res_path = out_dir.join("version.res");
-        let ver = env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| "1.33.0".to_string());
+        let ver = env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| "1.34.0".to_string());
         let mut nums = ver.split('.').map(|s| s.parse::<u16>().unwrap_or(0));
         let (maj, min, pat) = (
             nums.next().unwrap_or(1),
