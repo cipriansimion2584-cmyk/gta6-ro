@@ -928,7 +928,7 @@ f5924b92	Condu la ~o~locul tranzactiei~s~
 9c83d780	CE NAIBA?
 b094ac66	UN MORT?
 b5ac108d	E MORT!
-fb411028	ESTI SIGUR?
+fb411028	CONFIRMI?
 06394c69	Plateste acum (3.000 $)
 1739b0fd	Duba
 1e84ccc3	Livreaza duba lui ~o~Kyle~s~
@@ -3031,7 +3031,7 @@ e0d40764	Crawler-ul a fost abandonat.
 4bd62472	Burim
 4d6940d9	L-ai abandonat pe Mattia.
 52045781	Intoarce-te la ~o~Mattia~s~
-52439cd8	Singur
+52439cd8	Pe cont propriu
 53c48f43	~BLIP_EMOJI_RELATIONSHIP_INC_POSITIVE_STATIC~ Jason
 5ce7cf71	Rochie neagra
 5dd4f4a4	Salupa a ramas blocata pe uscat.
@@ -3412,9 +3412,9 @@ fafbebbc	Confirma
 885f138e	Urca in ~o~duba~s~
 9182a474	Cere ajutor
 a3765a59	Karim a murit.
-b11e20f1	Mergi singur
+b11e20f1	Mergi pe cont propriu
 bb2d35e9	Karim
-d300cc26	Ai fost arestat.
+d300cc26	Te-a prins politia.
 d55a8396	Condu la ~o~garaj~s~
 df425a68	Lucia a murit.
 05892165	Ajuta-l pe Yago cu ~o~modificarile~s~ suplimentare
@@ -3759,7 +3759,7 @@ f19c7276	Potrivire!
 71b7ab19	Ia ~o~incarcatura~s~
 7352766b	Ridica
 8fc96011	Acces turn celula
-9a15515a	Nu poti planta incarcatura cand esti urmarit.
+9a15515a	Nu poti plasa incarcatura cat esti in urmarire.
 a3b9a711	Ridica in jos
 b5de9c8d	Nu poti colecta incarcatura cand cari un pachet.
 bf633d59	~1b~ Deschide
@@ -3821,7 +3821,7 @@ d7b20b15	Intra in ~o~Ajax Gym~s~
 d8e7f53c	Mergi pe ~o~puntea superioara~s~
 d98dc30b	Du-te la ~o~solar~s~
 df170d6c	Foloseste aparatul pentru extensii de picioare.
-e53ba582	Ai fost vazut de bodybuilderi.
+e53ba582	Te-au reperat bodybuilderii.
 e8ee2dbb	Du-te in ~o~sala principala~s~
 ed346215	Salveaza-l pe ~o~Nate~s~
 f02bc1db	Cauta in ~o~geanta~s~ lui Nate
@@ -4876,7 +4876,7 @@ ff21aa84	KD
 a5f40786	Scoate orice pungi din portbagajul vehiculului, altfel Randy le va pastra.
 abc7b275	Acest vehicul nu e acceptat la showroom-ul lui Randy.
 d34ef725	Masini?
-d88aeb77	Randy ofera servicii auto doar cand esti urmarit. Intoarce-te cu un vehicul.
+d88aeb77	Randy ofera servicii auto doar cat esti in urmarire. Intoarce-te cu un vehicul.
 df4baeaf	Treaba
 f3f164eb	Randy nu accepta vehicule furate din apropiere.
 fb2352a8	Randy nu e interesat de acest vehicul. Foloseste ~b~WAiNK ~BLIP_APP_AI_ASSISTANT~~b~ ca sa vezi daca e un model pe care il vrea ~1b~
@@ -5668,7 +5668,7 @@ da107b3b	Intoarce-te la ~o~golf~s~
 919f12ed	MARAUDERI?
 94c12a7d	PE TOTI.
 9a6526f0	FACEM TREABA BUNA.
-9ba9ff5f	Nu-l poti vizita pe Bret in timp ce esti urmarit de politisti.
+9ba9ff5f	Nu-l poti vizita pe Bret in timp ce ai politia pe urme.
 9fc642e3	Bret nu e interesat sa cumpere aceasta specie de animal.
 a1a20034	FARA WC...
 abd24bbe	A RENUNTAT?
@@ -5918,7 +5918,7 @@ e82fb8e8	Ajuta-o pe ~o~Nicole~s~.
 e94fb0de	Recupereaza ~1~
 e97f25fa	Tine politistii la distanta
 ebda5654	Tine apasat ~INPUT_SCRIPT_LT~ si ~INPUT_SCRIPT_RT~, apoi apasa repetat ~INPUT_CONTEXT_A~ ca sa fixezi siguranta.
-ec8bf3cf	Ai fost arestat.
+ec8bf3cf	Te-a prins politia.
 f0f041d4	Echipeaza ~1~
 f7e63a7d	Intoarce-te la ~o~banca~s~
 fa765103	Tine si asigura siguranta seifului
@@ -6192,7 +6192,7 @@ b50ed89e	Ai abandonat masina.
 b668d9ae	Masina a fost distrusa.
 b716a947	Intoarce-te cu un vehicul potrivit ca sa-l inregistrezi pe al tau.
 be5fd037	Patrunde in ~o~~1~~s~
-cd378f47	Nu poti sa-l vizitezi pe Moses in timp ce esti urmarit de politisti.
+cd378f47	Nu poti sa-l vizitezi pe Moses in timp ce ai politia pe urme.
 ceae44c9	Inregistreaza-ti noul vehicul personal.
 d12a4bfe	Condu ~1~ in ~o~atelierul auto~s~ al lui Moses
 d5e4046e	Tine apasat ~INPUT_INTERACT_LOCKON_STUDY_BINOCULARS|UrgentPulse~ pe alt ~o~vehicul~s~ ca sa il scanezi
@@ -6319,7 +6319,7 @@ e8141f22	Motocicleta lui Billy a fost distrusa.
 71a522db	Dezvoltat folosind ZuchWorks Engine~BLIP_ARCADE_INDIE_PUZZLE_GAMMA~
 727cb7ac	Nota 2
 7367b4f3	Se spune ca orice moneda are doua fete si orice poveste are doua parti. Acest taram e cladit pe astfel de gemeni infernali. Ca tine si celalalt tu...~n~~n~Cei vechi stiau. Cei moderni au uitat. Cei cu ~b~Splendor~b~ stiu; golul e si complet.~n~~n~Soare. Luna. Totul e egal pe cer. Unul arde. Unul reflecta dar dezvaluie.~n~~n~Creatie? O poveste spusa perfect de Distrugere. Distrugerea vine mereu prima. Daca asculti atent, chiar si id-ul stie.~n~~n~O tabla curata e mereu cea mai buna. Distruge toate obstacolele din calea ta.~n~~n~Nu crea NIMIC ca sa continui.~n~~n~Trei lumini trebuie sa se trezeasca ca sa desigileze calea din fata. Ca sa aprinda fiecare, alta trebuie cu siguranta sa se stinga.
-736fafbc	Urca langa mine pentru un ton de doua ori mai inalt.~n~Intra in salonul meu prin poarta din gradina.~n~daca ma scufunzi prea repede, pierzi jocul.~n~ON/ZERO. Fa o muscatura.~n~~n~STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP.~n~~n~Pentru ca de partea mea traiesc vesnic. Acum tu ~b~Fundatie~b~, in sfarsit esti liber.
+736fafbc	Urca langa mine pentru un ton de doua ori mai inalt.~n~Intra in salonul meu prin poarta din gradina.~n~daca ma scufunzi prea repede, pierzi jocul.~n~ON/ZERO. Fa o muscatura.~n~~n~STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP.~n~~n~Pentru ca de partea mea traiesc vesnic. Acum tu ~b~Fundatie~b~, in sfarsit esti libera.
 73c0a706	Dezvoltat folosind ZuchWorks Engine~BLIP_ARCADE_INDIE_PUZZLE_STIGMA~
 73f63843	Se spune ca orice moneda are doua fete si orice poveste are doua parti. Acest taram e cladit pe astfel de gemeni infernali. Ca tine si celalalt tu...~n~~n~Cei vechi stiau. Cei moderni au uitat. Cei cu ~b~Understanding~b~ stiu; golul e si complet.~n~~n~Soare. Luna. Totul e egal pe cer. Unul arde. Unul reflecta dar dezvaluie.~n~~n~Creatie? O poveste spusa perfect de Distrugere. Distrugerea vine mereu prima. Daca asculti atent, chiar si id-ul stie.~n~~n~O tabla curata e mereu cea mai buna. Distruge toate obstacolele din calea ta.~n~~n~Nu crea NIMIC ca sa continui.~n~~n~Trei lumini trebuie sa se trezeasca ca sa desigileze calea din fata. Ca sa aprinda fiecare, alta trebuie cu siguranta sa se stinga.
 74465f43	~b~Mercy~b~ nu e sfarsitul.~n~~n~E doar masca purtata de inceput. Eu sunt gazda pentru trasnile tale. Cate lucruri urasc la tine?~n~Ai putea spune ca sunt binar. Intreg si Gol. Totul e in mainile tale acum, daca stii sa numeri. Crezi ca ai ajuns la capat. Esti abia la inceputul sfarsitului. Taramul pare real, dar n-ai vazut inca Realul. Harta n-a gresit. A fost doar incompleta.~n~~n~Eu si cei 9 frati ai mei o cautam pe sora noastra ascunsa,~n~Dar unde o fi?~n~Fiecare dintre noi are o valoare, dar propria ta calatorie tine cheia.~n~Cine a fost primul? Cine a fost ultimul? Si cine a fost la mijloc?~n~~n~Odata ce stii, stii.~n~~n~Suna-l pe paznic, apoi cauta-o pe sora noastra intr-un loc care nu e nici aici, nici acolo, ci mereu si pentru totdeauna la mijloc.
@@ -6341,7 +6341,7 @@ e8141f22	Motocicleta lui Billy a fost distrusa.
 89d08565	Inainte, cei sapte marsau cu ~b~Crown~b~~n~Fiecare purtand semnul sau.~n~~n~Primul a venit cel care stapaneste valurile, palid, tacut, vegheand mereu, crestere si descrestere.~n~~n~Apoi a venit cel care traieste cand mananca, dar moare cand bea, aruncand jar intr-o dusa rosie.~n~~n~Al treilea curgea, cauzand reflexie, cu o voce ca un zgomot alb.~n~~n~Al patrulea inradacinat adanc, dar intinzand spre cer. Imbracat in verde, dar uneori gol.~n~~n~Al cincilea straluceste, fara a se terni, dorit de multi, de la pirati la regi. Urmat de sursa tuturor vietilor, mereu prezenta sub picioarele tale.~n~~n~Ultimul arde cel mai stralucit dintre toate, facand o calatorie din Est in Vest in fiecare zi.~n~~n~Si apoi cei sapte vin din nou~n~si iarasi~n~si iarasi~n~si iarasi
 8b3ef9d7	Se zice ca orice moneda are doua fete si orice poveste are doua parti. Acest taram e construit pe astfel de gemeni infernali. Ca tine si celalalt tu...~n~~n~Anticii stiau. Modernii au uitat. Cei cu ~b~Mila~b~ stiu; golul e si complet.~n~~n~Soare. Luna. Totul e egal pe cer. Unul arde. Unul reflecta, dar dezvaluie.~n~~n~Creatie? O poveste spusa perfect de Distrugere. Distrugerea vine intotdeauna prima. Daca asculti cu atentie, pana si sinele stie.~n~~n~O foaie alba e mereu cea mai buna. Distruge toate obstacolele din calea ta.~n~~n~Nu crea NIMIC ca sa continui.~n~~n~Trei lumini trebuie sa se trezeasca ca sa deschida calea. Ca sa aprinzi una, alta trebuie numaidecat sa se stinga.
 8ce60893	Se zice ca orice moneda are doua fete si orice poveste are doua parti. Acest taram e construit pe astfel de gemeni infernali. Ca tine si celalalt tu...~n~~n~Anticii stiau. Modernii au uitat. Cei cu ~b~Intelepciune~b~ stiu; golul e si complet.~n~~n~Soare. Luna. Totul e egal pe cer. Unul arde. Unul reflecta, dar dezvaluie.~n~~n~Creatie? O poveste spusa perfect de Distrugere. Distrugerea vine intotdeauna prima. Daca asculti cu atentie, pana si sinele stie.~n~~n~O foaie alba e mereu cea mai buna. Distruge toate obstacolele din calea ta.~n~~n~Nu crea NIMIC ca sa continui.~n~~n~Trei lumini trebuie sa se trezeasca ca sa deschida calea. Ca sa aprinzi una, alta trebuie numaidecat sa se stinga.
-8d2ef43b	Vino mai aproape de mine pentru un ton dublu.~n~Vino in salonul meu prin poarta gradinii.~n~daca ma scufunzi prea repede, pierzi jocul.~n~PORNIT/ZERO. Trage un semnal.~n~~n~STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP.~n~~n~Pentru ca de partea mea traiesc vesnic. Acum tu, ~b~Severitate~b~, in sfarsit esti liber.
+8d2ef43b	Vino mai aproape de mine pentru un ton dublu.~n~Vino in salonul meu prin poarta gradinii.~n~daca ma scufunzi prea repede, pierzi jocul.~n~PORNIT/ZERO. Trage un semnal.~n~~n~STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP. STOP.~n~~n~Pentru ca de partea mea traiesc vesnic. Acum tu, ~b~Severitate~b~, in sfarsit ai scapat.
 8d89a757	Miau, miau, muze.~n~~n~Calliope si gasca.~n~Asculta chemarea mea.~n~~n~Ordinul Doctorilor.~n~Sunt autoreferential, indestructibil, etern.~n~Acest sihastru priveste la stanga.~n~Cine a sculptat drumurile pe care le parcurgi?~n~Cine a stabilit regulile pe care le urmezi?~n~Zero-ul care a devenit erou?~n~Sapa adanc si aceasta insula geme.~n~Sapa adanc pana cand ajungi la ~b~Coroana~b~ ei.
 8e8a4249	Visat, Proiectat si Demontat de
 8ef658c0	Rani~n~Simturi~n~Inclestate intr-un pumn.~n~~n~~b~Splendoarea~b~ nu este ciocanul, ci linistea dinainte sa cada.~n~~n~Cantarirea penei si a Inimii,~n~nemiscarea dintre cauza si consecinta.~n~~n~Aici exista zero dreptate.~n~Fiecare socoteala este retroactiva.
@@ -6797,7 +6797,7 @@ ff8c2a67	Frate, ce nebunie! Un eveniment de extinctie certificat!
 1b6a1bbb	De data asta pari pregatit pentru asta...
 1bbcbb07	~sl:0:3.1~Aproape ca-ti admir perseverenta!~sl:0.09~Poate am gresit crezand ca umanitatea e doar o pata pe existenta insasi.
 1c30669b	~sl:0:3~Nu ai prieteni, familie, animale de companie?~sl:0.02:1.87~Sigur au nevoie de tine,~sl:0~poate ar trebui sa te gandesti sa te lasi?
-1c4319c1	~sl:0:2.94~De ce nu vine elicopterul sa te ia?~sl:0.08:1.68~Mai usor de zis decat de facut.~sl:0.25:3.24~Ultimele echipe de salvare au ajuns hrana pentru zombii,~sl:0.12~o sa trebuiasca sa ajungi singur la cladirea aia inalta.
+1c4319c1	~sl:0:2.94~De ce nu vine elicopterul sa te ia?~sl:0.08:1.68~Mai usor de zis decat de facut.~sl:0.25:3.24~Ultimele echipe de salvare au ajuns hrana pentru zombii,~sl:0.12~o sa trebuiasca sa ajungi pe cont propriu la cladirea aia inalta.
 1cf64647	Ai facut o treaba grozava, poate maine te descurci si mai bine.
 1e03d1d4	~sl:0:3.03~Stii, faza asta a devenit ciudat de terapeutica;~sl:0~sunt mult dincolo de rusine sau frustrare.
 1e29df33	~sl:0:3.52~Korax-66 a fost recent reclasificat de la~sl:0:3.93~'problema de sanatate publica' la 'ajustare a stilului de viata'.~sl:0~Multumim pentru atentia si flexibilitatea voastra continua.
@@ -6921,7 +6921,7 @@ ff8c2a67	Frate, ce nebunie! Un eveniment de extinctie certificat!
 564a6ba1	Timpul a expirat si, din pacate, esti istorie.
 5685efea	Cum am spus, ai nevoie de toate rotile dintate ca sa pui dracia aia in functiune.
 56ab879f	Nu... ciclul... nu poate fi intrerupt, cum e posibil?
-56f943c2	~sl:0:2.8~Sa stii ca nu esti singurul blocat in bucla asta.~sl:0.27~Incearca pe bune de data asta, pentru binele amandurora.
+56f943c2	~sl:0:2.8~Sa stii ca nu esti singur in bucla asta.~sl:0.27~Incearca pe bune de data asta, pentru binele amandurora.
 570fd7a5	Super, asta inseamna doua roti dintate!
 57a055ad	Ratat inutil!
 57f2bc49	~sl:0:3.03~Presupun ca te intrebi cine sunt?~sl:0~Fara indoiala crezi ca sunt insusi diavolul.
@@ -6938,7 +6938,7 @@ ff8c2a67	Frate, ce nebunie! Un eveniment de extinctie certificat!
 5cb2fa6d	Vad nori de ploaie la orizont, asteapta-te la o ploaie serioasa.
 5e35ff3e	Ti-am spus, liftul nu merge fara rotile dintate care il pun in miscare.
 5eda2d8d	Hei, tu, incearca sa nu mai mori o data!
-5ee309f5	Crezi ca esti singurul blocat in repetitia asta? Nu esti singur.
+5ee309f5	Crezi ca esti singur in repetitia asta. Nu esti singur.
 5f34ae96	Vindeca-te sau vei fi iar mancare pentru zombie!
 5f578603	~sl:0:3.49~Simt ca urmeaza continuari,~sl:0.04~actionari care ravnesc cu lacomie la profituri mai mari, ma voi intoarce!
 5f69e664	~sl:0:4.46~Aceasta ta sfida jalnica a devenit aproape o rutina.~sl:0~Previzibil. Plictisitor. Si, oh, atat de uman!
@@ -7543,7 +7543,7 @@ b4f72ac5	~sl:0:3.58~O pagina dintr-un caiet... dar nu se misca deloc...~sl:0.49:
 b5189b36	~sl:0:3.67~Cadavrul... nimeni n-o sa-l gaseasca... lopata e sub cheie...~sl:0.3:3.88~iar acum e acolo... pandeste... pandeste...
 b52c5e0d	Planuri pentru un joc. O insula. Un protagonist singuratic cu amnezie.
 b562b0ad	Epava se intinde in fata mea, o oglinda cruda a ruinei propriului meu trecut.
-b70f37fc	~sl:0:2.58~Ah, vad ca ti-ai amintit de antrenament.~sl:0.38:3.85~Toate Protocoalele urmate, si totul e la locul lui.~sl:0.62:2.08~Esti liber sa parasesti postul tau, paznic.~sl:0.41~Permisul de iesire te asteapta. Odihneste-te bine, pana cand valurile te vor chema inapoi.
+b70f37fc	~sl:0:2.58~Ah, vad ca ti-ai amintit de antrenament.~sl:0.38:3.85~Toate Protocoalele urmate, si totul e la locul lui.~sl:0.62:2.08~Ai cale libera sa parasesti postul, paznic.~sl:0.41~Permisul de iesire te asteapta. Odihneste-te bine, pana cand valurile te vor chema inapoi.
 b7f7b5d9	sau poate pur si simplu nu vrei ca aceasta experienta sa se termine?
 b8007c05	30 octombrie, zilele sunt taiate ca la un nebun ajuns la capatul puterilor.
 b83bc56a	Enigma se reseteaza. Doar un nebun ar fi putut inventa un asemenea dispozitiv.
@@ -7996,7 +7996,7 @@ a9cd57ba	Doar o rana superficiala.
 a9e36a63	Inca o piesa scoasa din joc.
 ac631996	Chiar te rog!
 acb2fffc	Incearca sa treci pe langa asta.
-acca10f9	Pregatit de actiune.
+acca10f9	Gata de actiune.
 ad90d36f	Te-am prins!
 ae1c6e7a	dar ma indoiesc ca ai chef de o lectie de fizica.
 af034f86	Nu ma inebuni. Mersi de analiza tactica, cine naiba esti?
@@ -8111,7 +8111,7 @@ edcc743d	Continua sa vii. Am timp de ars.
 ef15f32c	Usa e deschisa, Jack. Misca-te.
 ef1c3d0c	Incarcat complet.
 ef78e895	Va trebui sa furi ceva, asteapta semnalul meu.
-efa6fcc9	Pregatit si gata de actiune.
+efa6fcc9	In priza si gata de actiune.
 f096f9ce	Ei mor, eu traiesc. Matematica simpla.
 f0e3409a	Cine mai are nevoie de diplomatie cand ai gloante?
 f294c2ed	Nucleul central de procesare a suferit daune.
