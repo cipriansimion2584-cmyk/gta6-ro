@@ -35,7 +35,7 @@ Traducere completa in limba romana pentru **Grand Theft Auto VI (PC)** — **572
 
 Modul **`gta6-ro`** nu gazduieste si nu distribuie fisiere ale porturilor. Instalatorul alege automat metoda cea mai sigura pentru fiecare port:
 
-| Port PC | Metoda automata (`v1.34`) | Status |
+| Port PC | Metoda automata (`v1.35`) | Status |
 | :--- | :--- | :--- |
 | **VODKA** (`v0.7.7+ – v0.9.0+`) & **VODKA-RDNA** | `mods\gta6_ro.dll` + `mods\tr_yama\` *(suporta si `modsDir` custom)* | Testat & confirmat live |
 | **VIctory-Bogdy** (`v2.7+ – v3.1.0+`) | `mods\gta6_ro.dll` + `mods\tr_yama\` *(migrare automata de pe `winmm.dll`)* | Testat & confirmat live |
@@ -83,7 +83,7 @@ Traducerea este si ramane **100% gratuita** pentru toata lumea:
 
 | Fisier (`tr_yama/`) | Intrari | Continut |
 | :--- | :---: | :--- |
-| `01_ui_prompts.tsv` | **23.952** | Meniu principal, setari, HUD, harta, sfaturi si bannere (`ELIMINAT` / `ARESTAT`) |
+| `01_ui_prompts.tsv` | **23.952** | Meniu principal, setari, HUD, harta, sfaturi si bannere (`AI PIERDUT` / `AREST`) |
 | `02_gameplay_messages.tsv` | **10.709** | Notificari, tutoriale, mesaje telefon (SMS), descrieri arme si vehicule |
 | `03_world_articles.tsv` | **1.368** | Articole de stiri, site-uri din joc, note si documente |
 | `04_missions_gameplay.tsv` | **8.134** | Obiectivele misiunilor, avertismente tactice si mini-jocuri |
