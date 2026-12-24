@@ -3,7 +3,7 @@
 Traducere completa in limba romana pentru **Grand Theft Auto VI (PC)** — **572.131 de texte** (subtitrari, misiuni, meniuri, harta, telefon/SMS, social media si replici pietoni), fara sa modifice fisierele originale ale jocului.
 
 > **Live-uri, update-uri si ajutor la instalare:** [TikTok @cipriansimi](https://www.tiktok.com/@cipriansimi)  
-> **100% Gratuit.** Daca vrei sa sustii proiectul: [PayPal (paypal.me/5imy)](https://paypal.me/5imy)
+> **100% Gratuit.** Da o bere rece autorului pentru cele 572.131 de replici traduse 🍺: [PayPal (paypal.me/5imy)](https://paypal.me/5imy)
 
 ---
 
@@ -72,8 +72,8 @@ Statisticile generale ale porturilor pot fi urmarite pe [PortWatch VI](https://p
 
 ## Sustine proiectul (Optional)
 
-Traducerea este si ramane **100% gratuita** pentru toata lumea:
-- **PayPal:** https://paypal.me/5imy
+**100% gratuit, fara reclame.** Daca te distrezi in Vice City in romana si vrei sa faci cinste cu **o bere**, ne vedem pe:
+- **Fa cinste cu o bere (PayPal):** https://paypal.me/5imy
 - **TikTok:** https://www.tiktok.com/@cipriansimi
 
 ---
