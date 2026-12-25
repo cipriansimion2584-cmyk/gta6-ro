@@ -583,7 +583,7 @@ fn run_scan(hwnd: HWND, initial: bool) {
     let msg = if count == 0 {
         format!(
             "{scope_note}\r\nNu am gasit automat niciun port in aceste locatii.\r\n\
-             Apasa 'Alege manual (.exe)...' si selecteaza victory-amd.exe, larp-launcher.exe, vodka.exe, larp.exe, clancy.exe sau MiniXS.exe (sau apasa 'Scaneaza discuri')."
+             Apasa 'Alege manual (.exe)...' si selecteaza victory-amd.exe, larp-launcher.exe, vodka.exe, vodka-continued.exe, larp.exe, clancy.exe sau MiniXS.exe (sau apasa 'Scaneaza discuri')."
         )
     } else {
         format!(
@@ -597,9 +597,9 @@ fn run_scan(hwnd: HWND, initial: bool) {
 fn browse_for_port(hwnd: HWND) {
     let mut file_buf = vec![0u16; 1024];
     let filter = wide(
-        "Port GTA VI (*.exe;*.cmd)\0victory-amd.exe;victory.exe;VIctory-Bogdy-Launcher.exe;vodka.exe;vodka-znver5.exe;vodka-launcher.exe;GTA6-VODKA-PC.exe;GTA6-VODKA-RDNA-PC.exe;GTA6-VictoryBogdy-PC.exe;Aura Launcher.exe;aura.exe;aura.cmd;PLAY.cmd;JUGAR.cmd;larp-launcher.exe;*.exe;*.cmd\0Toate fisierele (*.*)\0*.*\0\0",
+        "Port GTA VI (*.exe;*.cmd)\0victory-amd.exe;victory.exe;VIctory-Bogdy-Launcher.exe;vodka.exe;vodka-znver5.exe;vodka-launcher.exe;vodka-continued.exe;vodka-continued-launcher.exe;GTA6-VODKA-PC.exe;GTA6-VODKA-RDNA-PC.exe;GTA6-VictoryBogdy-PC.exe;Aura Launcher.exe;aura.exe;aura.cmd;PLAY.cmd;JUGAR.cmd;larp-launcher.exe;*.exe;*.cmd\0Toate fisierele (*.*)\0*.*\0\0",
     );
-    let title = wide("Selecteaza executabilul portului (ex: victory-amd.exe, vodka.exe, Aura Launcher.exe, PLAY.cmd)");
+    let title = wide("Selecteaza executabilul portului (ex: victory-amd.exe, vodka.exe, vodka-continued.exe, Aura Launcher.exe, PLAY.cmd)");
 
     let mut ofn: OPENFILENAMEW = unsafe { zeroed() };
     ofn.lStructSize = size_of::<OPENFILENAMEW>() as u32;
@@ -953,7 +953,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
             create_ctrl(
                 hwnd,
                 "STATIC",
-                "GTA VI in Limba Romana (v1.35)",
+                "GTA VI in Limba Romana (v1.36)",
                 SS_NOPREFIX,
                 24,
                 16,
@@ -1726,7 +1726,7 @@ pub fn run_gui() {
         let x = ((sw - w) / 2).max(0);
         let y = ((sh - h) / 2).max(0);
 
-        let title = wide("GTA VI in Limba Romana (GTA6-RO) — Instalator v1.35");
+        let title = wide("GTA VI in Limba Romana (GTA6-RO) — Instalator v1.36");
         let hwnd = CreateWindowExW(
             0,
             cls_name.as_ptr(),

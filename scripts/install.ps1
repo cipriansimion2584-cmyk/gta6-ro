@@ -73,7 +73,7 @@ function Resolve-TargetLayout {
 
     $detected = $ChosenVariant
     if ($detected -eq "Auto") {
-        if (Test-Path -LiteralPath (Join-Path $BaseDir "vodka.exe")) {
+        if ((Test-Path -LiteralPath (Join-Path $BaseDir "vodka.exe")) -or (Test-Path -LiteralPath (Join-Path $BaseDir "vodka-continued.exe"))) {
             if (Test-Path -LiteralPath (Join-Path $BaseDir "GTA6-VODKA-RDNA-PC.exe")) {
                 $detected = "VODKA-RDNA"
             } else {
@@ -125,7 +125,7 @@ function Resolve-TargetLayout {
                 DllDestDir = $modsDir
                 DllName    = "gta6_ro.dll"
                 TrDestDir  = (Join-Path $modsDir "tr_yama")
-                Note       = "Porneste jocul normal (VODKA Launcher / GTA6-VODKA-PC.exe / play.ps1). Verifica sa nu fie debifate Native Mods."
+                Note       = "Porneste jocul normal (VODKA Launcher / VODKA Continued Launcher / GTA6-VODKA-PC.exe / play.ps1). Verifica sa nu fie debifate Native Mods."
             }
         }
         "Aura" {

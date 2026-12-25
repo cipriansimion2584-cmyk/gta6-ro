@@ -76,7 +76,7 @@ impl PortVariant {
             Self::VictoryBogdy => "Porneste jocul normal (VIctory-Bogdy-Launcher.exe / PLAY.cmd / JUGAR.cmd / victory-amd.exe). Traducerea este activa automat.",
             Self::LarpMoreBetter => "Porneste jocul normal din larp-launcher.exe (sau GTA6-LarpMoreBetter-PC.exe). Traducerea este activa automat.",
             Self::Vodka | Self::VodkaRdna => {
-                "Porneste jocul normal (VODKA Launcher / GTA6-VODKA-PC.exe / play.ps1). Verifica doar sa nu fie debifate Native Mods in VODKA Launcher."
+                "Porneste jocul normal (VODKA Launcher / VODKA Continued Launcher / GTA6-VODKA-PC.exe / play.ps1). Verifica doar sa nu fie debifate Native Mods."
             }
             Self::Aura => "Porneste jocul din Aura Launcher.exe (sau aura.cmd). Modul este activ nativ in mods\\gta6_ro.dll.",
             Self::Clancy => "Porneste jocul normal din Clancy Launcher.exe / Clancy.cmd.",
@@ -391,7 +391,10 @@ pub fn resolve_port_dir(base_dir: &Path) -> Result<PortTarget, ResolveError> {
         return Err(ResolveError::NotFound(base_dir.to_path_buf()));
     }
 
-    if has_file(base_dir, "vodka.exe") || has_file(base_dir, "vodka-znver5.exe") {
+    if has_file(base_dir, "vodka.exe")
+        || has_file(base_dir, "vodka-znver5.exe")
+        || has_file(base_dir, "vodka-continued.exe")
+    {
         let is_rdna = has_file(base_dir, "GTA6-VODKA-RDNA-PC.exe")
             || has_file(base_dir, "GTA6-VODKA-RDNA-TV.exe")
             || fs::read_to_string(base_dir.join("play.ps1"))
@@ -402,7 +405,9 @@ pub fn resolve_port_dir(base_dir: &Path) -> Result<PortTarget, ResolveError> {
             PortVariant::Vodka
         };
         let mods = vodka_mods_dir(base_dir);
-        let exe = if has_file(base_dir, "vodka.exe") {
+        let exe = if has_file(base_dir, "vodka-continued.exe") {
+            base_dir.join("vodka-continued.exe")
+        } else if has_file(base_dir, "vodka.exe") {
             base_dir.join("vodka.exe")
         } else {
             base_dir.join("vodka-znver5.exe")
@@ -936,7 +941,13 @@ fn expected_process_names(target: &PortTarget) -> Vec<String> {
     }
     match target.variant {
         PortVariant::Vodka | PortVariant::VodkaRdna => {
-            for extra in ["vodka.exe", "vodka-znver5.exe", "vodka-launcher.exe"] {
+            for extra in [
+                "vodka.exe",
+                "vodka-znver5.exe",
+                "vodka-launcher.exe",
+                "vodka-continued.exe",
+                "vodka-continued-launcher.exe",
+            ] {
                 if !names.iter().any(|n| n == extra) {
                     names.push(extra.to_string());
                 }
@@ -1701,6 +1712,19 @@ mod tests {
         uninstall_from_port(&target).unwrap();
         assert!(!target.dll_path().exists());
         assert!(!target.tr_dir.exists());
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn resolves_vodka_continued_and_installs_into_mods() {
+        let d = temp_dir("vodka_continued");
+        fs::write(d.join("vodka-continued.exe"), b"mz").unwrap();
+        fs::write(d.join("vodka-continued-launcher.exe"), b"mz").unwrap();
+
+        let target = resolve_port_dir(&d).unwrap();
+        assert_eq!(target.variant, PortVariant::Vodka);
+        assert_eq!(target.dll_path(), d.join("mods").join("gta6_ro.dll"));
+        assert_eq!(target.tr_dir, d.join("mods").join("tr_yama"));
         let _ = fs::remove_dir_all(&d);
     }
 }

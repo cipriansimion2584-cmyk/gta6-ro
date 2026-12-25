@@ -4,8 +4,8 @@ version = 4
 
 [[package]]
 name = "gta6-ro"
-version = "1.35.0"
+version = "1.36.0"
 
 [[package]]
 name = "gta6-ro-setup"
-version = "1.35.0"
+version = "1.36.0"
