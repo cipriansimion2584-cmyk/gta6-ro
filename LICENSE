@@ -1,0 +1,44 @@
+===============================================================================
+1. ROMANIAN LOCALIZATION, TRANSLATION TEXTS & PACKAGING
+   (All Rights Reserved — Strict Non-Commercial Personal Use Only)
+===============================================================================
+
+Copyright (c) 2026 Ciprian Simion (@cipriansimi). All rights reserved.
+
+Traducerea in limba romana pentru Grand Theft Auto VI (inclusiv tabelele de text
+traduse, subtitrari, meniuri, pachetele de distributie si instalatorul dedicat)
+este oferita 100% GRATUIT exclusiv pentru uz personal, necomercial.
+
+ESTE STRICT INTERZIS:
+1. Vanzarea, revanzarea, inchirierea sau monetizarea directa/indirecta a acestei
+   traduceri pe orice site, platforma, server Discord, marketplace sau prin paywall.
+2. Redistribuirea modificata sau nemodificata cu eliminarea creditelor autorului
+   ori asumarea falsa a paternitatii traducerii.
+3. Folosirea textelor traduse in produse comerciale sau pachete contra cost.
+
+Sursa oficiala gratuita:
+- GitHub: https://github.com/cipriansimion2584-cmyk/gta6-ro
+- TikTok: https://www.tiktok.com/@cipriansimi
+
+===============================================================================
+2. THIRD-PARTY LOADER ARCHITECTURE NOTICE (MIT License)
+===============================================================================
+
+Copyright (c) 2026 gta6-tr-yama contributors (proxy DLL loader architecture)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the loader software (excluding the Romanian localization texts above), to
+deal in the loader software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the loader software, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the loader software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
